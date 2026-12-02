@@ -1,13 +1,26 @@
+<div align="center">
+
 # Viswesh Kesarla — Portfolio
 
-A personal portfolio built as a "digital scrapbook" — a black-and-grid editorial
-site with hand-arranged collage visuals you can actually drag around, a
-signature Three.js curve that reacts to your cursor, synthesized retro sound
-effects, and a small in-browser arcade with six playable games.
+**An editorial dark-grid digital scrapbook with interactive 3D motorsport visuals, draggable project collages, synthesized Web Audio, and a 6-game in-browser arcade.**
 
-Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, GSAP, Lenis
-and Three.js. No CMS, no database, no backend — every page is static at
-build time, and all content lives in typed files under `data/`.
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-080807?style=flat-square&logo=nextdotjs&logoColor=f5f5f0&labelColor=0f0f0e" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-080807?style=flat-square&logo=react&logoColor=e8a33d&labelColor=0f0f0e" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5-080807?style=flat-square&logo=typescript&logoColor=f5f5f0&labelColor=0f0f0e" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-080807?style=flat-square&logo=tailwindcss&logoColor=e8a33d&labelColor=0f0f0e" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Three.js-R3F-080807?style=flat-square&logo=threedotjs&logoColor=f5f5f0&labelColor=0f0f0e" alt="Three.js & React Three Fiber" />
+  <img src="https://img.shields.io/badge/GSAP-ScrollTrigger-080807?style=flat-square&logo=greensock&logoColor=e8a33d&labelColor=0f0f0e" alt="GSAP" />
+  <img src="https://img.shields.io/badge/Code_License-MIT-d1483f?style=flat-square&labelColor=0f0f0e" alt="MIT License (Code)" />
+</p>
+
+[Features](#features) · [Tech Stack](#tech-stack) · [Getting Started](#getting-started) · [Project Structure](#project-structure) · [Editing Content](#editing-content) · [Design System](#design-system) · [License](#license)
+
+</div>
+
+---
+
+> Static at build time — no CMS, no database, no backend. Every project, photograph, experience entry, and game catalog item lives in typed files under `data/`.
 
 ## Features
 
