@@ -87,25 +87,28 @@ Every game lives in a CSS 3D arcade cabinet (marquee, side panels, bezel, and co
 | `/about` | Bio, background, and contact links |
 | `/sitemap.xml`, `/robots.txt` | Generated metadata routes (`app/sitemap.ts`, `app/robots.ts`) |
 
-## Getting started
+## Getting Started
 
-**Requirements:** Node.js 20.9+ (developed and tested on Node 24), npm.
+**Prerequisites:** Node.js `20.9+` (developed and tested on Node `24`) and `npm`.
 
 ```bash
+git clone https://github.com/visweshdev/portfolio-website.git
+cd portfolio-website
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Visit [http://localhost:3000](http://localhost:3000) (or `http://127.0.0.1:3000`, allowed via `allowedDevOrigins` in `next.config.ts`).
 
-Other scripts:
+### Available Scripts
 
-```bash
-npm run build   # production build (also type-checks)
-npm run start   # serve the production build locally
-npm run lint    # ESLint
-npx tsc --noEmit   # type-check only, no build
-```
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the local Next.js development server (Turbopack) |
+| `npm run build` | Build production bundle and run type-checking |
+| `npm run start` | Serve the production build locally |
+| `npm run lint` | Run ESLint across the repository |
+| `npx tsc --noEmit` | Run TypeScript type-checking without emitting a build |
 
 ## Project structure
 
