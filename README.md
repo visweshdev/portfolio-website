@@ -24,91 +24,43 @@
 
 ## Features
 
-- **Collage visuals you can drag** — the Covenant, ReMem, RelayQueue and URL-Shortener project
-  scrapbooks are made of individually draggable pieces (pointer events,
-  no snap-back), not static images. On touch screens they stay still so
-  swiping over them scrolls the page and taps reach the project link.
-- **A 3D racing line you drive along** — on the homepage, a glowing track
-  sits behind the whole page and the camera drives down it as you scroll.
-  Each section is a timing gantry the camera passes through as that section
-  reaches the top of the screen; particles stream along the track, the
-  camera sways toward the cursor, and clicking empty space fires a pulse
-  of light down the line. A wireframe F1 car waits on the line with a
-  low-poly Viswesh (white tee, grey jeans, white sneakers) standing beside
-  it. He says hi once the intro clears, follows your cursor with his head,
-  waves and keeps talking (speech bubbles, one line after another) for as long as you hover him, or press and hold on a phone; click
-  him and he walks over, climbs into the cockpit and drives off (scroll
-  first and he jogs over by himself). Click the moving car and he waves
-  and shouts from the cockpit; he calls out each section as the car
-  passes its gantry; at the bottom of the page the car pulls up past the
-  chequered line and he climbs out to wave ("let's talk ↓"), hopping back
-  in if you scroll up. A speech bubble is skipped whenever it would cover text, an image or a
-  control on the page. Easter eggs: double-click him for a spin, click the
-  moving car five times quickly for a donut. With sound on, the car makes
-  a short engine note as it pulls away. Keyboard users get a "Send the
-  driver to the car" button (visible on focus). Once he's in, the car (tyres rolling with its speed, front wheels steering into bends) drives just ahead of the camera as you scroll — parked when
-  you stop, pulling away when you
-  scroll fast, drifting tail-out through bends, lurching forward when
-  clicked — up to a chequered finish line painted across the track where
-  the page ends. Wireframe models of a camera, `</>`, a network node, a
-  database stack and a chip float beside the start: they turn to look at
-  the cursor, swell and glow on hover, and spin with a flash when clicked.
-- **An F1 start-lights loading screen** on every page load — five pairs
-  of red lights, a random hold, then lights out and the site appears.
-  Click or press any key to skip; not shown under reduced motion, or on
-  navigations within the site.
-- **A 3D photo wall** on the homepage and /photography — prints hung on a
-  curved wall you drag to look along, with inertia; click one to open it.
-  It replaces the photo grid where it runs (decided in CSS before first
-  paint); everyone else gets the grid.
-- **A 3D arcade cabinet** around every game — marquee, side panels, bezel
-  and control deck in CSS 3D, turning toward the cursor, with the real game
-  playing on its screen. It scales itself down to always fit the window.
-  The homepage game cards open their game in place, no page change.
-- **Scroll-driven motion** — the projects slide sideways in a pinned rail,
-  project pipelines light up stage by stage as a data packet hops along
-  them, headlines rise in word by word, section labels decode like a
-  telemetry readout, a skills ticker speeds up with your scroll (and can
-  be dragged or swiped sideways by hand), and the footer ends on a
-  chequered finish line. The Wipro RAG pipeline instead runs a looping
-  glow from stage to stage while it's on screen.
-- **Section navigation** — the top nav scrolls to each homepage section in
-  place (and comes back to the homepage at that section from other pages).
-  A full load or reload always starts at the top, on the hero: browser and
-  ScrollTrigger scroll restoration are off, and a leftover `#section` in
-  the address is dropped (see the inline script in `app/layout.tsx` and
-  `SmoothScroll.tsx`).
-- **Tactile hover** — project and game cards tilt toward the cursor with a
-  moving highlight; project collages ripple and colour-split in
-  proportion to cursor speed. Photos keep a simple fade-in and hover lift.
-- **Page transitions** — every navigation wipes the new page in over the
-  old one (View Transitions API via React's `<ViewTransition>`).
+### 3D Motorsport Experience
+- **Interactive 3D Racing Line** — A glowing Three.js track runs behind the homepage while the camera drives down it on scroll, swaying toward the cursor as streaming particles and timing gantries mark each section. Clicking empty space fires a light pulse down the line.
+- **Wireframe F1 Car & Low-Poly Driver** — A wireframe F1 car idles at the start beside a low-poly Viswesh figure (white tee, grey jeans, white sneakers):
+  - Greets visitors after the intro, tracks the cursor with his head, and talks via speech bubbles on hover (or press-and-hold on touch) — automatically skipping bubbles that would cover page content.
+  - Click him (or scroll past) and he jogs over, climbs into the cockpit, and drives ahead of the camera — tyres rolling with speed, front wheels steering into bends, drifting tail-out, and pulling past a chequered finish line at the footer where he steps out to wave (`"let's talk ↓"`).
+  - **Easter eggs:** double-click the driver for a spin; click the moving car five times quickly for a donut; keyboard users get a focus-visible *"Send the driver to the car"* button.
+- **Floating Hero Wireframes** — Wireframe models of a camera, `</>`, a network node, a database stack, and a chip hover near the start, tracking the cursor, swelling on hover, and spinning with a flash on click.
+- **F1 Start-Lights Intro** — Five pairs of red lights, a randomized hold, then lights out on initial load (click or press any key to skip; bypassed under reduced motion and client-side navigations).
+- **Persistent `LAP` Clock** — Times how long you have been on the site from initial arrival, surviving client-side route transitions.
 
-The 3D racing line runs on phones and tablets too, in a lighter mode
-(lower pixel ratio; tap the driver to send him to the car, or just scroll).
-The cursor-driven effects (the photo wall, tilt, distortion, the pinned
-rail, the hero's 3D objects) only run for a
-mouse/trackpad visitor without `prefers-reduced-motion`
-(`lib/useRichMotion.ts`); touch screens get simpler versions. Under
-reduced motion nothing 3D runs and three.js is never downloaded. Note that Windows' "Animation effects" setting being off makes
-browsers report reduced motion, which turns all of this off.
-- **A custom cursor** — a soft dot that grows over anything interactive
-  (any element with a `data-cursor` attribute). Disabled on touch devices;
-  under `prefers-reduced-motion` it snaps to the pointer instead of easing.
-- **A photo lightbox** — click any photograph to view it full-screen.
-- **A small in-browser arcade** — 2048, a Flappy-Bird-style flyer, a
-  Wordle-style word game, Memory Match, Connect Four (vs. a simple AI), and
-  a reaction-time tester. Each game is its own lazy-loaded chunk; nothing
-  loads until you open it.
-- **Synthesized sound effects** (Web Audio oscillators, zero audio files)
-  on game actions, the hero's click-pulse, and picking up/dropping collage
-  pieces — off by default, toggleable from the nav, persisted per-visitor.
-- **A "LAP" clock** in the hero that times how long you've been on the
-  site — genuinely since you arrived, not since you last landed on the
-  homepage (it survives client-side navigation).
-- **Magnetic buttons** and scroll-triggered count-up numbers as a couple
-  of extra tactile details on the site's key calls to action.
-- Real, editable content for projects, work experience and photography.
+### Digital Scrapbook & Tactile UI
+- **Draggable Project Collages** — The Covenant, ReMem, RelayQueue, and URL Shortener scrapbooks consist of individually draggable pieces built on pointer events (no snap-back). On touch devices they remain fixed so swiping scrolls smoothly and taps open the project.
+- **3D Photography Wall & Lightbox** — Prints hang on a curved CSS 3D wall with drag inertia on both the homepage and `/photography` (replacing the photo grid before first paint where supported). Click any photograph to open a full-screen lightbox.
+- **Tactile Hover & Custom Cursor** — Project and game cards tilt toward the cursor with a moving highlight; collages ripple and colour-split proportional to cursor speed; magnetic CTAs pull subtly toward the pointer. A soft custom cursor grows over interactive `[data-cursor]` targets.
+- **View Transitions & Section Nav** — Top navigation scrolls smoothly to homepage sections in place (and returns to them from inner routes), while route changes wipe cleanly via React's `<ViewTransition>`. Full reloads always reset cleanly to the hero.
+
+### Scroll-Driven Motion
+- Pinned horizontal project rail (`HorizontalRail`), stage-by-stage animated project pipelines (`FlowStrip`), looping RAG pipeline glow for the Wipro experience card, word-by-word headline reveals (`SplitHeading`), telemetry-style decoding labels (`ScrambleLabel`), scroll-accelerated draggable skills ticker (`SkillsTicker`), count-up metrics (`AnimatedNumber`), and a chequered finish-line footer.
+
+### In-Browser Arcade
+Every game lives in a CSS 3D arcade cabinet (marquee, side panels, bezel, and control deck tilting toward the cursor, auto-scaled to fit the viewport) and is lazy-loaded as its own JS chunk on demand. Homepage game cards open directly in place.
+
+| Game | Tagline | Controls |
+|---|---|---|
+| **2048** | Slide, merge, reach the tile. | Arrows / Swipe |
+| **Flappy Flyer** | One tap. Don't clip a pipe. | Space / Tap |
+| **Word Guess** | Six tries, five letters. | Keyboard / Tap |
+| **Memory Match** | Flip two, find the pair. | Click / Tap |
+| **Connect Four** | Four in a row wins (vs. AI). | Click / Tap |
+| **Reaction Time** | How fast are you, really? | Click / Tap |
+
+### Synthesized Web Audio
+- Zero audio files — retro sound effects (`click`, `pop`, `success`, `fail`, `score`, `whoosh`) and the car's pull-away engine note are synthesized on the fly via Web Audio oscillators (`lib/sound.ts`).
+- **Off by default** — opt-in from the navbar toggle and persisted per visitor in `localStorage`.
+
+> [!NOTE]
+> **Progressive enhancement:** The 3D racing line also runs on phones and tablets in a lighter mode (1× pixel ratio, tap driver or scroll to drive). Heavy cursor-driven effects (3D photo wall, card tilt, hover distortion, pinned rail, hero wireframes) are gated on fine pointers without `prefers-reduced-motion` (`lib/useRichMotion.ts`). Under `prefers-reduced-motion` (including when Windows' *Animation effects* setting is turned off), no 3D runs and `three` is never downloaded.
 
 ## Tech stack
 
