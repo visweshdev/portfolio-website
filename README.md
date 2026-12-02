@@ -110,67 +110,55 @@ Visit [http://localhost:3000](http://localhost:3000) (or `http://127.0.0.1:3000`
 | `npm run lint` | Run ESLint across the repository |
 | `npx tsc --noEmit` | Run TypeScript type-checking without emitting a build |
 
-## Project structure
+## Project Structure
 
-```
-app/                      Routes (Next.js App Router)
-  layout.tsx               Root layout — fonts, <SmoothScroll>, <CustomCursor>, <Navigation>, <Footer>
-  template.tsx              Wraps each page in <ViewTransition> for the page-wipe transition
-  page.tsx                  Homepage — composes all the section components below
-  not-found.tsx              Custom 404
-  icon.tsx, opengraph-image.tsx   Generated favicon and social-preview card
-                               (each project page has its own, in projects/[slug]/)
-  sitemap.ts, robots.ts       Generated /sitemap.xml and /robots.txt
-  globals.css                 Design tokens, the shared `.page-pad` grid, paper/tape/cursor utilities
-  projects/                 /projects (all work) + /projects/[slug] (project detail, static params)
-  work/                     /work — full work-experience page
-  photography/               /photography — full gallery page
-  playground/                /playground — arcade + experiments
-  about/                     /about — about + contact
-
-components/                One component per file, PascalCase
-  games/                     The arcade: GameFrame (shared chrome), GameLoader (per-game dynamic
-                             import so each game is its own JS chunk), and the 6 games themselves
-  icons.tsx                  Hand-drawn-feeling line icons used as floating decoration
-  *Collage.tsx                The project "scrapbook" visuals (registered in collages.ts)
-  collages.ts                  Registry mapping a project slug to its collage
-  DraggablePiece.tsx           Pointer-events-based drag behavior used by the collages
-  three/                      three.js scenes: TrackScene (homepage track), trackPath, HeroObjects,
-                               RacingCar (car + driver logic), Driver (the low-poly figure),
-                               FinishLine
-  PhotoWallSection.tsx         CSS 3D photography wall with draggable prints
-  LightsOut.tsx                F1 start-lights loading screen
-  SplitHeading.tsx, ScrambleLabel.tsx, FlowStrip.tsx   Word-by-word headlines, decoding labels, animated pipelines
-  HorizontalRail.tsx, SkillsTicker.tsx                 Pinned sideways project rail, scroll-reactive ticker
-  Tilt.tsx, HoverDistort.tsx, HoverDistortFilter.tsx   Card tilt, hover ripple/colour-split (+ its shared SVG filter)
-  games/ArcadeCabinet.tsx      The CSS 3D cabinet around an open game
-  games/TeaserGames.tsx        Homepage game cards that open their game in place
-  Magnetic.tsx                  Cursor-attraction wrapper used on key CTAs
-  AnimatedNumber.tsx             Scroll-triggered count-up used for the Wipro stats
-  SoundToggle.tsx                 The nav's sound on/off control
-  SoundLink.tsx                    A next/link that plays a sound — keeps link-only sections Server Components
-  PhotoLightbox.tsx                Full-screen photo view (opened from PolaroidImage)
-
-data/                      All editable content lives here — see "Editing content" below
-  projects.ts, photography.ts, experience.ts, skills.ts, games.ts, nav.ts
-
-lib/                       Small framework-agnostic hooks/utilities
-  gsapConfig.ts               Registers GSAP plugins once (ensureGsap())
-  lenisInstance.ts             Exposes the single Lenis instance (used by the logo's scroll-to-top)
-  sessionStart.ts               A timestamp set once per page load — backs the "LAP" clock
-  sound.ts, useSound.ts           The synthesized sound engine and its React hook
-  useReducedMotion.ts, usePointerType.ts, useElapsedSinceStart.ts   SSR-safe hooks built on useSyncExternalStore
-  useGameLoop.ts, useBestScore.ts, canvas.ts   Shared arcade infrastructure
-  useRichMotion.ts             Gate for heavy effects: fine pointer and no reduced motion
-  intro.ts                     Shared constants for the lights-out intro
-  carEvents.ts                 Event the hero listens for once the driver heads to the car
-  useModal.ts                  Scroll lock (incl. Lenis), Escape, focus trap + restore for dialogs
-  photoGrid.ts                 The asymmetric photo grid's spans and matching image `sizes`
-  site.ts                      Site URL, name, description and the Person JSON-LD
-
-public/
-  photography/                Real photos served by the site (see below)
-  resume.pdf                   Served at /resume.pdf, linked from the nav
+```text
+├── app/                                # Next.js App Router pages & metadata routes
+│   ├── layout.tsx                      # Root layout — fonts, SmoothScroll, CustomCursor, Navigation, Footer
+│   ├── template.tsx                    # Wraps routes in <ViewTransition> for page-wipe transitions
+│   ├── page.tsx                        # Homepage composing all landing sections
+│   ├── not-found.tsx                   # Custom 404 page
+│   ├── globals.css                     # Design tokens, .page-pad grid, paper/tape/cursor utilities
+│   ├── icon.svg, apple-icon.tsx        # Monochrome V favicon & Apple touch icon
+│   ├── opengraph-image.tsx             # Generated social-preview card (per-project cards in projects/[slug]/)
+│   ├── sitemap.ts, robots.ts           # Generated /sitemap.xml and /robots.txt
+│   ├── projects/                       # /projects index + /projects/[slug] static detail pages
+│   ├── work/                           # /work — full work-experience page
+│   ├── photography/                    # /photography — full gallery page
+│   ├── playground/                     # /playground — arcade & experiments
+│   └── about/                          # /about — bio & contact
+│
+├── components/                         # UI & interactive components (one component per file, PascalCase)
+│   ├── three/                          # TrackScene, trackPath, RacingCar, Driver, HeroObjects, FinishLine
+│   ├── games/                          # Arcade, ArcadeCabinet, ArcadeModal, GameFrame, GameLoader,
+│   │                                   # GameCard, TeaserGames, TouchDpad + 6 lazy-loaded games
+│   ├── *Collage.tsx, collages.ts       # Project scrapbook visuals & slug-to-collage registry
+│   ├── CollageFrame.tsx, DraggablePiece.tsx, Sticker.tsx, Tape.tsx
+│   ├── PhotoWallSection.tsx, PhotographyGallery.tsx, PolaroidImage.tsx, PhotoLightbox.tsx
+│   ├── LightsOut.tsx, SmoothScroll.tsx, CustomCursor.tsx, InlineScript.tsx
+│   ├── SplitHeading.tsx, ScrambleLabel.tsx, FlowStrip.tsx, Reveal.tsx
+│   ├── HorizontalRail.tsx, SkillsTicker.tsx, AnimatedNumber.tsx, Magnetic.tsx
+│   ├── Tilt.tsx, HoverDistort.tsx, HoverDistortFilter.tsx
+│   ├── SoundToggle.tsx, SoundLink.tsx  # Audio opt-in toggle & sound-enabled links (keeps sections RSC)
+│   └── icons.tsx                       # Hand-drawn-feeling line icons used as floating accents
+│
+├── data/                               # Typed, editable content modules (no CMS or DB)
+│   ├── projects.ts, experience.ts, photography.ts
+│   └── skills.ts, games.ts, nav.ts
+│
+├── lib/                                # Framework-agnostic hooks & utilities
+│   ├── site.ts, fonts.ts               # Site metadata, Person JSON-LD, Google Font loaders
+│   ├── gsapConfig.ts, lenisInstance.ts # Single GSAP plugin registration & Lenis scroll instance
+│   ├── sound.ts, useSound.ts           # Synthesized Web Audio engine & React hook
+│   ├── useRichMotion.ts                # Gate for heavy desktop effects (fine pointer + no reduced motion)
+│   ├── useReducedMotion.ts, usePointerType.ts, useElapsedSinceStart.ts
+│   ├── useModal.ts, useGameLoop.ts, useBestScore.ts, canvas.ts
+│   └── sessionStart.ts, intro.ts, carEvents.ts, photoGrid.ts
+│
+└── public/                             # Static assets
+    ├── photography/                    # Full-resolution gallery photos + pre-sized wall/ WebP prints
+    ├── projects/                       # Project screenshots & charts
+    └── resume.pdf                      # Served at /resume.pdf (linked from navigation)
 ```
 
 ## Editing content
