@@ -161,33 +161,20 @@ Visit [http://localhost:3000](http://localhost:3000) (or `http://127.0.0.1:3000`
     └── resume.pdf                      # Served at /resume.pdf (linked from navigation)
 ```
 
-## Editing content
+## Editing Content
 
-Everything a visitor sees is data-driven — you should rarely need to touch a
-component to change content.
+Everything rendered on the site is data-driven — content updates rarely require touching component code.
 
-- **Photos** — drop a file in `public/photography/` and add an entry to
-  `data/photography.ts` (`src`, `caption`, `category`, `year`, `rotation`).
-  Leaving `src: null` renders an explicit "placeholder" frame instead of a
-  broken image, for slots you haven't shot yet.
-- **Projects** — add an entry to `data/projects.ts`. Set `links.repo`
-  and/or `links.demo` to show "SOURCE CODE" / "LIVE DEMO" buttons; `stages`
-  renders as the pipeline strip on the detail page. Set
-  `status: "in-development"` for work in progress: it gets an IN
-  DEVELOPMENT badge and isn't counted as "shipped". Array order is display
-  order, so put what you're working on now first. If it needs its own
-  scrapbook visual, build a `<YourProject>Collage.tsx` (see
-  `RelayQueueCollage.tsx` for the pattern — wrap each piece in
-  `DraggablePiece`) and register it in `components/collages.ts`.
-- **Work experience** — `data/experience.ts`.
-- **About text** — written directly in `components/About.tsx`.
-- **Nav links / resume / social links** — `data/nav.ts`. Each nav item
-  names a homepage section `id`; keep those ids on the sections.
-- **Arcade games** — `data/games.ts` holds the catalog metadata; each
-  game's actual logic lives in its own file under `components/games/`,
-  wired up in `GameLoader.tsx`. `lib/sound.ts` lists the available effects
-  (`click`, `pop`, `success`, `fail`, `score`, `whoosh`) if you want to add
-  more sound cues.
+| Content | Source File(s) | Notes |
+|---|---|---|
+| **Projects** | `data/projects.ts` | Display follows array order. Set `links.repo` / `links.demo` for action buttons, `stages` for the pipeline strip, `featured: false` to hide from homepage, and `status: "in-development"` for WIP badge (excluded from shipped count). |
+| **Project Collages** | `components/*Collage.tsx`<br>`components/collages.ts` | Wrap individual scrapbook elements in `<DraggablePiece>` (see `RelayQueueCollage.tsx`), then register the component by project `slug` in `collages.ts`. |
+| **Photography** | `public/photography/`<br>`data/photography.ts` | Drop photos in `public/photography/` (and optional pre-sized WebP prints in `public/photography/wall/`) and add an entry (`src`, `wallSrc`, `caption`, `category`, `year`, `rotation`). Leaving `src: null` renders an explicit placeholder frame. |
+| **Work Experience** | `data/experience.ts` | Role, timeline, metrics, RAG pipeline stages, and focus areas. |
+| **Skills** | `data/skills.ts` | Powers the scroll-reactive ticker. |
+| **About Bio** | `components/About.tsx` | Written directly inside the About component. |
+| **Navigation & Contact** | `data/nav.ts`<br>`public/resume.pdf` | Nav items map to homepage section `id`s (keep matching section ids intact). |
+| **Arcade Games** | `data/games.ts`<br>`components/games/*` | Metadata lives in `data/games.ts`; lazy-loaded game modules are wired up in `GameLoader.tsx`. Available Web Audio cues in `lib/sound.ts`: `click`, `pop`, `success`, `fail`, `score`, `whoosh`. |
 
 ## Design system
 
