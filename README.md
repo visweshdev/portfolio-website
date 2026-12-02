@@ -62,17 +62,30 @@ Every game lives in a CSS 3D arcade cabinet (marquee, side panels, bezel, and co
 > [!NOTE]
 > **Progressive enhancement:** The 3D racing line also runs on phones and tablets in a lighter mode (1× pixel ratio, tap driver or scroll to drive). Heavy cursor-driven effects (3D photo wall, card tilt, hover distortion, pinned rail, hero wireframes) are gated on fine pointers without `prefers-reduced-motion` (`lib/useRichMotion.ts`). Under `prefers-reduced-motion` (including when Windows' *Animation effects* setting is turned off), no 3D runs and `three` is never downloaded.
 
-## Tech stack
+## Tech Stack
 
-| Layer | Choice |
+| Layer | Technology | Notes |
+|---|---|---|
+| **Framework** | [Next.js 16](https://nextjs.org/docs) + [React 19](https://react.dev) | App Router, Turbopack, Server Components, `<ViewTransition>` |
+| **Language** | [TypeScript 5](https://www.typescriptlang.org/) | Strict typing across components and `data/` modules |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/docs) | CSS-first `@theme inline` tokens in `app/globals.css` (no config JS) |
+| **Motion** | [GSAP](https://gsap.com/docs/v3/) + [Lenis](https://github.com/darkroomengineering/lenis) | ScrollTrigger timelines synced with smooth scrolling |
+| **3D Graphics** | [Three.js](https://threejs.org/docs/) + [@react-three/fiber](https://r3f.docs.pmnd.rs/) | Lazy-loaded track scene, F1 car, driver, and hero wireframes |
+| **Audio** | Web Audio API | Synthesized oscillators on the fly in `lib/sound.ts` — zero audio assets |
+| **Typography** | [`next/font/google`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) | Space Grotesk, Inter, IBM Plex Mono, Caveat |
+
+### Routes
+
+| Route | Purpose |
 |---|---|
-| Framework | [Next.js 16](https://nextjs.org/docs) (App Router, Turbopack, React Server Components) |
-| Language | TypeScript |
-| Styling | [Tailwind CSS v4](https://tailwindcss.com/docs) (CSS-first config, no `tailwind.config.js`) + custom CSS utilities in `app/globals.css` |
-| Animation | [GSAP](https://gsap.com/docs/v3/) + ScrollTrigger, synced to [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling |
-| 3D | [Three.js](https://threejs.org/docs/) + [@react-three/fiber](https://r3f.docs.pmnd.rs/) |
-| Sound | Web Audio API, synthesized on the fly (`lib/sound.ts`) — no audio assets |
-| Fonts | [`next/font/google`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) — Space Grotesk, Inter, IBM Plex Mono, Caveat |
+| `/` | Homepage — 3D track, hero, selected projects rail, experience, photography wall, arcade teaser, about & contact |
+| `/projects` | Full project index |
+| `/projects/[slug]` | Project detail pages with interactive collages & pipeline strips (statically generated) |
+| `/work` | Full work-experience view |
+| `/photography` | Full gallery with 3D photo wall / asymmetric grid + lightbox |
+| `/playground` | Full 6-game arcade inside CSS 3D cabinets |
+| `/about` | Bio, background, and contact links |
+| `/sitemap.xml`, `/robots.txt` | Generated metadata routes (`app/sitemap.ts`, `app/robots.ts`) |
 
 ## Getting started
 
