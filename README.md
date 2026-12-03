@@ -206,48 +206,20 @@ All design tokens live in `app/globals.css` as CSS custom properties mapped into
 - **Motion** — `<Reveal>` standardizes scroll-in fade + lift via GSAP ScrollTrigger, using `--ease-out-expo` and `--ease-out-soft`. Every animation respects `prefers-reduced-motion`.
 - **Sound** — Always opt-in (off by default); persisted in `localStorage`.
 
-## Performance notes
+## Performance & Accessibility
 
-- The Three.js hero scene, and every arcade game, are lazy-loaded
-  (`next/dynamic`, `ssr: false`) as separate JS chunks — none of that code
-  ships on pages that don't use it.
-- three.js is never loaded under reduced motion. Otherwise it loads while
-  the lights-out loading screen is up, and the lights stay on until the
-  track has drawn its first frame (capped at 6s), so lights-out reveals
-  the finished 3D hero rather than its plain fallback. On touch screens the track renders at 1x pixel ratio with fewer
-  particles and no wide halo glow, and the scene stops drawing while the
-  tab is hidden. All 3D shaders are prepared behind the loading screen so
-  nothing stalls mid-scroll, and nothing on the page uses backdrop blur
-  (re-blurring over a moving 3D background makes phones stutter).
-- The photo wall renders as HTML and CSS with pre-sized WebP prints. Its
-  motion pauses when the wall is offscreen or the lightbox is open.
-- The glow on the 3D track is layered additive tubes rather than a
-  post-processing pass, so there's no extra render target per frame.
-- The hero's 3D render loop pauses automatically (via `IntersectionObserver`)
-  once you've scrolled it out of view, instead of rendering every frame for
-  the whole session.
-- Photos are served through `next/image` with per-position `sizes` values
-  (the asymmetric grid means the "feature" photo and the small supporting
-  ones render at very different widths) and `quality={95}` — Next.js 16
-  requires non-default qualities to be explicitly allow-listed, which is
-  done in `next.config.ts`.
-- `poweredByHeader` is disabled.
+### Performance
+- **Strict code splitting** — The Three.js scene and all 6 arcade games load lazily via `next/dynamic` (`ssr: false`) as isolated chunks; unused pages never download them.
+- **Zero-stall 3D startup** — Under `prefers-reduced-motion`, `three` is never fetched. Otherwise it initializes behind the lights-out screen (waiting up to 6s for the first rendered frame and pre-compiled shaders).
+- **Lean rendering** — Track glow uses layered additive tubes rather than a post-processing pass; backdrop blur is avoided over the 3D background; the render loop pauses via `IntersectionObserver` when scrolled away or when the tab is hidden; touch devices run at 1× pixel ratio with reduced particles.
+- **Optimized photography** — The 3D photo wall renders HTML/CSS with progressively loaded, pre-sized WebP prints and pauses when offscreen or while the lightbox is open. Full gallery photos use `next/image` with per-slot `sizes` and explicit `qualities: [75, 90, 95]` in `next.config.ts`.
+- **Clean headers** — `poweredByHeader` is disabled in `next.config.ts`.
 
-## Accessibility
-
-- Every animated/interactive effect (cursor, parallax, dragging, magnetic
-  buttons, count-up numbers, the 3D scene, page-transition fade) checks
-  `prefers-reduced-motion` and falls back to static, fully-functional
-  behavior rather than just disabling itself.
-- The custom cursor and drag interactions are gated on `pointer: fine` —
-  touch devices get their platform's native cursor and on-screen game
-  controls instead.
-- Dialogs (the arcade, the photo lightbox) trap focus, close on Escape,
-  and return focus to whatever opened them; game status is announced via
-  an `aria-live` region.
-- Sound is opt-in only, never autoplays.
-- Semantic HTML, `aria-label`s on icon-only controls, and visible
-  `:focus-visible` states throughout.
+### Accessibility
+- **Reduced motion** — Cursor smoothing, parallax, dragging, magnetic CTAs, count-up numbers, 3D scenes, and page-wipe transitions all detect `prefers-reduced-motion` and fall back to static, fully functional equivalents.
+- **Pointer-aware controls** — Custom cursor and drag interactions are gated on `pointer: fine`; touch screens use native scrolling and on-screen arcade controls (`TouchDpad`).
+- **Accessible dialogs & live status** — The arcade modal and photo lightbox lock scroll (including Lenis), trap focus, close on `Escape`, and restore focus to the trigger; game states announce via `aria-live`.
+- **Contrast & keyboard semantics** — Semantic landmarks, `aria-label`s on icon-only controls, visible `:focus-visible` states, WCAG AA text contrast (`fg-subtle` ≥ 4.5:1), and strictly opt-in audio.
 
 ## Deployment
 
