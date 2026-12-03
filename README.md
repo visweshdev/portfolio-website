@@ -223,24 +223,27 @@ All design tokens live in `app/globals.css` as CSS custom properties mapped into
 
 ## Deployment
 
-This is a standard static-output-capable Next.js app — it deploys as-is to
-[Vercel](https://vercel.com/new) (zero config) or any Node host that can run
-`next build && next start`.
+Deploys with zero configuration to [Vercel](https://vercel.com/new) or any Node.js host running `npm run build && npm run start`.
 
-Set `NEXT_PUBLIC_SITE_URL` to the public domain (e.g.
-`https://visweshkesarla.com`) so Open Graph images, the sitemap and
-robots.txt use absolute URLs on it. On Vercel it falls back to the
-project's production domain automatically.
+| Environment Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Public origin (e.g. `https://visweshkesarla.com`) used for Open Graph images, canonical links, `/sitemap.xml`, and `/robots.txt`. On Vercel this automatically falls back to `VERCEL_PROJECT_PRODUCTION_URL`. |
+
+---
 
 ## License
 
-The **code** is MIT-licensed: you can use, change and share it, but you must
-keep the copyright notice crediting **Viswesh Kesarla** in any copy or
-substantial portion. A link back to this repository is appreciated.
+This repository uses a two-part license:
 
-The **personal content** is not licensed and remains all rights reserved:
-the photographs, the resume, the bio and project write-ups, contact details,
-and his name and likeness (including the 3D figure). If you build your own
-site from this code, swap in your own content.
+| Scope | Terms | Details |
+|---|---|---|
+| **Source Code** | **MIT License** | Free to use, modify, and share with the copyright notice crediting **Viswesh Kesarla**. A link back to this repository is appreciated. |
+| **Personal Content** | **All Rights Reserved** | Photographs (`public/photography/`), resume (`public/resume.pdf`), bio, project write-ups & charts (`data/`, `public/projects/`), contact details, and Viswesh's name/likeness (including `components/three/Driver.tsx`). |
 
-See [LICENSE](LICENSE) for the full terms.
+If you adapt this codebase for your own portfolio, replace all personal content with your own. See [LICENSE](LICENSE) for full terms.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/visweshdev">Viswesh Kesarla</a> · Hyderabad, India</sub>
+</div>
