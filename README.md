@@ -176,28 +176,35 @@ Everything rendered on the site is data-driven — content updates rarely requir
 | **Navigation & Contact** | `data/nav.ts`<br>`public/resume.pdf` | Nav items map to homepage section `id`s (keep matching section ids intact). |
 | **Arcade Games** | `data/games.ts`<br>`components/games/*` | Metadata lives in `data/games.ts`; lazy-loaded game modules are wired up in `GameLoader.tsx`. Available Web Audio cues in `lib/sound.ts`: `click`, `pop`, `success`, `fail`, `score`, `whoosh`. |
 
-## Design system
+## Design System
 
-- **Colors** — CSS custom properties in `app/globals.css` (`--color-bg`,
-  `--color-fg`, `--color-accent`, etc.), mapped into Tailwind via `@theme
-  inline` so they're usable as ordinary utilities (`bg-bg`, `text-accent`, …).
-  `fg-faint` is for lines and borders only; the quietest color for text is
-  `fg-subtle`, which keeps WCAG AA contrast (≥4.5:1).
-- **Grid** — `.page-pad` (in `globals.css`) is the one shared max-width +
-  gutter used by every section, so content lines up edge-to-edge across the
-  whole site regardless of viewport width. `<GridBackground />` draws the
-  faint technical grid line pattern seen behind most sections.
-- **Type** — Space Grotesk for display/headlines, Inter for body copy, IBM
-  Plex Mono for metadata/labels (`.label-mono`), Caveat for the occasional
-  handwritten sticky-note label (`.label-hand`).
-- **Motion** — `<Reveal>` is the one scroll-in animation used everywhere
-  (fade + lift via GSAP ScrollTrigger). Respects `prefers-reduced-motion`
-  throughout — the custom cursor, parallax, draggable pieces, magnetic
-  buttons, the count-up numbers, and the 3D scene all fall back to
-  static/inert behavior when it's set.
-- **Sound** — off by default (unsolicited audio on a portfolio is
-  obnoxious); a visitor has to opt in via the nav toggle, and the choice
-  persists in `localStorage`.
+All design tokens live in `app/globals.css` as CSS custom properties mapped into Tailwind v4 via `@theme inline` (`bg-bg`, `text-accent`, `text-fg-subtle`, etc.).
+
+### Color Palette
+
+| Token | Hex | Role |
+|---|---|---|
+| `--color-bg` / `--color-bg-raised` | `#080807` / `#0f0f0e` | Canvas & elevated surfaces |
+| `--color-fg` / `--color-fg-muted` | `#f5f5f0` / `#a6a49c` | Primary & secondary copy |
+| `--color-fg-subtle` | `#85827a` | Quietest text color — preserves WCAG AA (≥ 4.5:1) |
+| `--color-fg-faint` | `#58564f` | Lines, hairlines, and borders only |
+| `--color-accent` / `--color-accent-soft` | `#e8a33d` / `#f0c07a` | Primary warm amber highlight & selection |
+| `--color-accent-red` | `#d1483f` | Motorsport red accent |
+| `--color-paper` / `--color-paper-2` | `#ece5d4` / `#e3d9c3` | Scrapbook cards & Polaroid frames |
+
+### Typography
+
+| Role | Typeface | Utility / Usage |
+|---|---|---|
+| **Display** | Space Grotesk | Section titles & hero headlines (`font-display`) |
+| **Body** | Inter | Editorial paragraphs & UI copy (`font-sans`) |
+| **Monospace** | IBM Plex Mono | Telemetry labels & metadata (`.label-mono`) |
+| **Handwritten** | Caveat | Scrapbook sticky-note annotations (`.label-hand`) |
+
+### Grid, Motion & Sound
+- **Master Grid** — `.page-pad` (`max-width: 1400px`) aligns every section edge-to-edge across viewports; `<GridBackground />` renders the `72px` technical grid overlay.
+- **Motion** — `<Reveal>` standardizes scroll-in fade + lift via GSAP ScrollTrigger, using `--ease-out-expo` and `--ease-out-soft`. Every animation respects `prefers-reduced-motion`.
+- **Sound** — Always opt-in (off by default); persisted in `localStorage`.
 
 ## Performance notes
 
