@@ -19,7 +19,7 @@ export const education = {
   school: "Woxsen University",
   degree: "B.Tech in Computer Science and Engineering",
   period: "2024—2028",
-  gpa: "8.61 / 10",
+  gpa: "8.72 / 10",
   coursework: [
     "Data Structures & Algorithms",
     "Object-Oriented Programming",
