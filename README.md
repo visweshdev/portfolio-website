@@ -27,11 +27,10 @@
 ### 3D Motorsport Experience
 - **Interactive 3D Racing Line** — A glowing Three.js track runs behind the homepage while the camera drives down it on scroll, swaying toward the cursor as streaming particles and timing gantries mark each section. Clicking empty space fires a light pulse down the line.
 - **Wireframe F1 Car & Low-Poly Driver** — A wireframe F1 car idles at the start beside a low-poly Viswesh figure (white tee, grey jeans, white sneakers):
-  - Greets visitors after the intro, tracks the cursor with his head, and talks via speech bubbles on hover (or press-and-hold on touch) — automatically skipping bubbles that would cover page content.
+  - Greets visitors on arrival, tracks the cursor with his head, and talks via speech bubbles on hover (or press-and-hold on touch) — automatically skipping bubbles that would cover page content.
   - Click him (or scroll past) and he jogs over, climbs into the cockpit, and drives ahead of the camera — tyres rolling with speed, front wheels steering into bends, drifting tail-out, and pulling past a chequered finish line at the footer where he steps out to wave (`"let's talk ↓"`).
   - **Easter eggs:** double-click the driver for a spin; click the moving car five times quickly for a donut; keyboard users get a focus-visible *"Send the driver to the car"* button.
 - **Floating Hero Wireframes** — Wireframe models of a camera, `</>`, a network node, a database stack, and a chip hover near the start, tracking the cursor, swelling on hover, and spinning with a flash on click.
-- **F1 Start-Lights Intro** — Five pairs of red lights, a randomized hold, then lights out on initial load (click or press any key to skip; bypassed under reduced motion and client-side navigations).
 - **Persistent `LAP` Clock** — Times how long you have been on the site from initial arrival, surviving client-side route transitions.
 
 ### Digital Scrapbook & Tactile UI
@@ -135,7 +134,7 @@ Visit [http://localhost:3000](http://localhost:3000) (or `http://127.0.0.1:3000`
 │   ├── *Collage.tsx, collages.ts       # Project scrapbook visuals & slug-to-collage registry
 │   ├── CollageFrame.tsx, DraggablePiece.tsx, Sticker.tsx, Tape.tsx
 │   ├── PhotoWallSection.tsx, PhotographyGallery.tsx, PolaroidImage.tsx, PhotoLightbox.tsx
-│   ├── LightsOut.tsx, SmoothScroll.tsx, CustomCursor.tsx, InlineScript.tsx
+│   ├── SmoothScroll.tsx, CustomCursor.tsx, InlineScript.tsx
 │   ├── SplitHeading.tsx, ScrambleLabel.tsx, FlowStrip.tsx, Reveal.tsx
 │   ├── HorizontalRail.tsx, SkillsTicker.tsx, AnimatedNumber.tsx, Magnetic.tsx
 │   ├── Tilt.tsx, HoverDistort.tsx, HoverDistortFilter.tsx
@@ -153,7 +152,7 @@ Visit [http://localhost:3000](http://localhost:3000) (or `http://127.0.0.1:3000`
 │   ├── useRichMotion.ts                # Gate for heavy desktop effects (fine pointer + no reduced motion)
 │   ├── useReducedMotion.ts, usePointerType.ts, useElapsedSinceStart.ts
 │   ├── useModal.ts, useGameLoop.ts, useBestScore.ts, canvas.ts
-│   └── sessionStart.ts, intro.ts, carEvents.ts, photoGrid.ts
+│   └── sessionStart.ts, carEvents.ts, photoGrid.ts
 │
 └── public/                             # Static assets
     ├── photography/                    # Full-resolution gallery photos + pre-sized wall/ WebP prints
@@ -210,7 +209,7 @@ All design tokens live in `app/globals.css` as CSS custom properties mapped into
 
 ### Performance
 - **Strict code splitting** — The Three.js scene and all 6 arcade games load lazily via `next/dynamic` (`ssr: false`) as isolated chunks; unused pages never download them.
-- **Zero-stall 3D startup** — Under `prefers-reduced-motion`, `three` is never fetched. Otherwise it initializes behind the lights-out screen (waiting up to 6s for the first rendered frame and pre-compiled shaders).
+- **Zero-stall 3D startup** — Under `prefers-reduced-motion`, `three` is never fetched. Otherwise it loads on idle after hydration and pre-compiles shaders on its first frame.
 - **Lean rendering** — Track glow uses layered additive tubes rather than a post-processing pass; backdrop blur is avoided over the 3D background; the render loop pauses via `IntersectionObserver` when scrolled away or when the tab is hidden; touch devices run at 1× pixel ratio with reduced particles.
 - **Optimized photography** — The 3D photo wall renders HTML/CSS with progressively loaded, pre-sized WebP prints and pauses when offscreen or while the lightbox is open. Full gallery photos use `next/image` with per-slot `sizes` and explicit `qualities: [75, 90, 95]` in `next.config.ts`.
 - **Clean headers** — `poweredByHeader` is disabled in `next.config.ts`.
