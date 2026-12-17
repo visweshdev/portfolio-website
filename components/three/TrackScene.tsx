@@ -1,6 +1,5 @@
 "use client";
 
-import { SCENE_READY_EVENT } from "@/lib/intro";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
@@ -342,18 +341,16 @@ function CameraRig({ track, camU, pointer, scrollTarget }: {
   return null;
 }
 
-/** Tells the loading screen the track is on screen (after its first frame). */
-function ReadySignal() {
-  const sent = useRef(false);
+/** Pre-compiles scene shaders on the first frame to prevent mid-scroll stalls. */
+function PrecompileShaders() {
+  const compiled = useRef(false);
   useFrame(({ gl, scene, camera }) => {
-    if (sent.current) return;
-    sent.current = true;
-    // prepare every shader now, behind the loading screen, instead of the
-    // first time each object (gantries, finish line) scrolls into view —
-    // that mid-scroll stall is very visible on phones
+    if (compiled.current) return;
+    compiled.current = true;
+    // prepare every shader up front instead of the first time each object
+    // (gantries, finish line) scrolls into view — that mid-scroll stall is
+    // very visible on phones
     gl.compile(scene, camera);
-    (window as unknown as { __sceneReady?: boolean }).__sceneReady = true;
-    window.dispatchEvent(new Event(SCENE_READY_EVENT));
   });
   return null;
 }
@@ -399,7 +396,7 @@ function Scene({ gates, gateIds, lite, scrollTarget }: {
       {/* only the driver uses lit materials; everything else is unlit lines */}
       <hemisphereLight args={["#fff8ee", "#2a2622", 1.6]} />
       <directionalLight position={[4, 8, 6]} intensity={1.8} />
-      <ReadySignal />
+      <PrecompileShaders />
       <CameraRig track={track} camU={camU} pointer={pointer} scrollTarget={scrollTarget} />
       <TrackLine track={track} glowRef={glowRef} lite={lite} />
       <Particles track={track} count={lite ? 180 : PARTICLES} />

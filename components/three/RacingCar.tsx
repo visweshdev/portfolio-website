@@ -9,7 +9,6 @@ import { sampleAt, CAM_END, type TrackPath } from "@/components/three/trackPath"
 import { FINISH_U } from "@/components/three/FinishLine";
 import { playSound } from "@/lib/sound";
 import { CAR_ON_TRACK_EVENT, DRIVER_GO_EVENT } from "@/lib/carEvents";
-import { INTRO_DONE_EVENT } from "@/lib/intro";
 
 const BASE_LEAD = 0.03; // gap ahead of the camera on the line (fraction of the track)
 const MAX_EXTRA_LEAD = 0.04; // how much further it can pull away when you scroll fast
@@ -239,15 +238,11 @@ export default function RacingCar({
     document.body.appendChild(el);
     bubble.current = el;
 
-    // say hello once the lights-out intro has cleared
-    const greet = () => {
+    // say hello shortly after the scene mounts
+    const greetTimer = window.setTimeout(() => {
       if (st.current.mode !== "parked") return;
       const touch = window.matchMedia("(pointer: coarse)").matches;
       say(touch ? "Tap me — let's go for a lap." : "Hey! Click me.", 3.5);
-    };
-    const greetTimer = window.setTimeout(() => {
-      if (!document.documentElement.classList.contains("intro")) greet();
-      else window.addEventListener(INTRO_DONE_EVENT, () => window.setTimeout(greet, 600), { once: true });
     }, 900);
 
     const near = (e: Point, obj: THREE.Object3D | null, radius: number, lift = 0) => {

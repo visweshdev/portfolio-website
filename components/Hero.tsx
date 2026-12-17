@@ -8,7 +8,6 @@ import FloatingObject from "@/components/FloatingObject";
 import { useElapsedSinceStart } from "@/lib/useElapsedSinceStart";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useFinePointer } from "@/lib/usePointerType";
-import { INTRO_DONE_EVENT } from "@/lib/intro";
 import { CAR_ON_TRACK_EVENT, DRIVER_GO_EVENT } from "@/lib/carEvents";
 import {
   CameraIcon,
@@ -113,14 +112,11 @@ export default function Hero() {
   // false on the server and during hydration, so the static curve is what
   // ships in the HTML and the 3D chunk only loads in the browser
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
-  // three.js loads while the lights-out loading screen is up (it holds the
-  // lights until the track has drawn — see LightsOut), so when the lights
-  // go out the full 3D hero is already there. Started on the next idle
-  // moment so it doesn't fight hydration.
+  // Start loading the three.js chunk on the next idle moment so it
+  // doesn't fight hydration.
   const [loadScene, setLoadScene] = useState(false);
   useEffect(() => {
     if (reduced) return;
-    (window as unknown as { __sceneExpected?: boolean }).__sceneExpected = true;
     let idle = 0;
     let timer = 0;
     if (typeof window.requestIdleCallback === "function") {
@@ -129,7 +125,6 @@ export default function Hero() {
       timer = window.setTimeout(() => setLoadScene(true), 50); // Safari
     }
     return () => {
-      (window as unknown as { __sceneExpected?: boolean }).__sceneExpected = false;
       if (idle) window.cancelIdleCallback(idle);
       window.clearTimeout(timer);
     };
@@ -146,20 +141,9 @@ export default function Hero() {
     }
 
     gsapInstance.set(lines, { y: "110%" });
-    let tween: gsap.core.Tween | null = null;
-    const play = () => {
-      tween = gsap.to(lines, { y: "0%", duration: 1, ease: "expo.out", stagger: 0.1, delay: 0.15 });
-    };
-    // On a first visit the lights-out intro covers the page — hold the
-    // headline back until the lights go out, so it's actually seen.
-    if (document.documentElement.classList.contains("intro")) {
-      window.addEventListener(INTRO_DONE_EVENT, play, { once: true });
-    } else {
-      play();
-    }
+    const tween = gsap.to(lines, { y: "0%", duration: 1, ease: "expo.out", stagger: 0.1, delay: 0.15 });
     return () => {
-      window.removeEventListener(INTRO_DONE_EVENT, play);
-      tween?.kill();
+      tween.kill();
     };
   }, []);
 
