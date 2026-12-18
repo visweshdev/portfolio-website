@@ -122,12 +122,24 @@ export default function Hero() {
     const lines = linesRef.current.filter(Boolean);
 
     if (!motionAllowed()) {
-      gsapInstance.set(lines, { y: 0, opacity: 1 });
+      gsapInstance.set(lines, { y: 0, opacity: 1, filter: "none" });
       return;
     }
 
-    gsapInstance.set(lines, { y: "110%" });
-    const tween = gsap.to(lines, { y: "0%", duration: 1, ease: "expo.out", stagger: 0.1, delay: 0.15 });
+    const tween = gsap.fromTo(
+      lines,
+      { opacity: 0, y: 18, filter: "blur(10px)" },
+      {
+        opacity: 1,
+        y: 0,
+        filter: "blur(0px)",
+        duration: 0.9,
+        ease: "power3.out",
+        stagger: 0.12,
+        delay: 0.08,
+        clearProps: "filter,transform",
+      }
+    );
     return () => {
       tween.kill();
     };
@@ -169,7 +181,7 @@ export default function Hero() {
       <div className="page-pad relative z-10 mt-[8svh] md:mt-[11svh] pb-32">
         <h1 className="font-display font-medium leading-[0.94] tracking-tight text-fg text-[13vw] sm:text-[10vw] md:text-[7.4vw] lg:text-[6.4vw]">
           {HEADLINE.map((line, i) => (
-            <span key={line} className="block overflow-hidden">
+            <span key={line} className="block">
               <span
                 ref={(el) => {
                   linesRef.current[i] = el;

@@ -257,7 +257,9 @@ button:focus-visible,
     opacity: 0;
   }
   html.js [data-hero-line] {
-    transform: translateY(110%);
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(18px);
   }
 }
 
