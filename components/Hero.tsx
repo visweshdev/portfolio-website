@@ -19,13 +19,12 @@ import {
 // three.js is its own chunk, fetched only when the 3D track will run.
 const TrackScene = dynamic(() => import("@/components/three/TrackScene"), {
   ssr: false,
-  loading: StaticCurve,
 });
 
 const HEADLINE = ["BUILD.", "LEARN.", "CAPTURE."];
 const noop = () => () => {};
 
-/** The signature curve, visible before the 3D scene loads and under reduced motion. */
+/** The signature curve, shown under reduced motion when the 3D scene is skipped. */
 function StaticCurve() {
   return (
     <svg
@@ -109,27 +108,12 @@ export default function Hero() {
   // the line as you scroll, the car still races, taps still pulse.
   const reduced = useReducedMotion();
   const fine = useFinePointer();
-  // false on the server and during hydration, so the static curve is what
-  // ships in the HTML and the 3D chunk only loads in the browser
+  // false on the server and during hydration so the 3D chunk only loads in
+  // the browser; once hydrated, start loading immediately without flashing
+  // the 2D reduced-motion fallback.
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
-  // Start loading the three.js chunk on the next idle moment so it
-  // doesn't fight hydration.
-  const [loadScene, setLoadScene] = useState(false);
-  useEffect(() => {
-    if (reduced) return;
-    let idle = 0;
-    let timer = 0;
-    if (typeof window.requestIdleCallback === "function") {
-      idle = window.requestIdleCallback(() => setLoadScene(true), { timeout: 300 });
-    } else {
-      timer = window.setTimeout(() => setLoadScene(true), 50); // Safari
-    }
-    return () => {
-      if (idle) window.cancelIdleCallback(idle);
-      window.clearTimeout(timer);
-    };
-  }, [reduced]);
-  const show3d = hydrated && !reduced && loadScene;
+  const show3d = hydrated && !reduced;
+  const showReducedFallback = hydrated && reduced;
 
   useEffect(() => {
     const gsapInstance = ensureGsap();
@@ -150,9 +134,8 @@ export default function Hero() {
   return (
     <section className="relative min-h-[100svh] w-full overflow-hidden" aria-label="Introduction">
       <GridBackground />
-      {show3d ? (
-        <TrackScene lite={!fine} />
-      ) : (
+      {show3d && <TrackScene lite={!fine} />}
+      {showReducedFallback && (
         <>
           <StaticCurve />
           {/* flat identity icons — the 3D scene has its own 3D versions.
