@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
@@ -341,8 +341,8 @@ function CameraRig({ track, camU, pointer, scrollTarget }: {
   return null;
 }
 
-/** Pre-compiles scene shaders on the first frame to prevent mid-scroll stalls. */
-function PrecompileShaders() {
+/** Pre-compiles scene shaders on the first frame to prevent mid-scroll stalls, then signals ready for fade-in. */
+function PrecompileShaders({ onReady }: { onReady: () => void }) {
   const compiled = useRef(false);
   useFrame(({ gl, scene, camera }) => {
     if (compiled.current) return;
@@ -351,15 +351,17 @@ function PrecompileShaders() {
     // (gantries, finish line) scrolls into view — that mid-scroll stall is
     // very visible on phones
     gl.compile(scene, camera);
+    requestAnimationFrame(onReady);
   });
   return null;
 }
 
-function Scene({ gates, gateIds, lite, scrollTarget }: {
+function Scene({ gates, gateIds, lite, scrollTarget, onReady }: {
   gates: number[];
   gateIds: string[];
   lite: boolean;
   scrollTarget: React.RefObject<number>;
+  onReady: () => void;
 }) {
   const track = useMemo(() => buildTrack(), []);
   const camU = useRef(0);
@@ -396,7 +398,7 @@ function Scene({ gates, gateIds, lite, scrollTarget }: {
       {/* only the driver uses lit materials; everything else is unlit lines */}
       <hemisphereLight args={["#fff8ee", "#2a2622", 1.6]} />
       <directionalLight position={[4, 8, 6]} intensity={1.8} />
-      <PrecompileShaders />
+      <PrecompileShaders onReady={onReady} />
       <CameraRig track={track} camU={camU} pointer={pointer} scrollTarget={scrollTarget} />
       <TrackLine track={track} glowRef={glowRef} lite={lite} />
       <Particles track={track} count={lite ? 180 : PARTICLES} />
@@ -419,9 +421,18 @@ function Scene({ gates, gateIds, lite, scrollTarget }: {
  * Not mounted under reduced motion (see Hero.tsx). `lite` (touch
  * screens) renders at a lower pixel ratio to stay smooth on phones.
  */
-export default function TrackScene({ lite = false }: { lite?: boolean }) {
+export default function TrackScene({ lite = false, onReady }: { lite?: boolean; onReady?: () => void }) {
   const [{ gates, gateIds }, setLayout] = useState<{ gates: number[]; gateIds: string[] }>({ gates: [], gateIds: [] });
   const scrollTarget = useRef(0);
+  const [ready, setReady] = useState(false);
+  const onReadyRef = useRef(onReady);
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
+  const handleReady = useCallback(() => {
+    setReady(true);
+    onReadyRef.current?.();
+  }, []);
   // nothing to draw while the tab is in the background
   const [hidden, setHidden] = useState(() => document.hidden);
   useEffect(() => {
@@ -473,9 +484,14 @@ export default function TrackScene({ lite = false }: { lite?: boolean }) {
   }, []);
 
   return createPortal(
-    <div className="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true">
+    <div
+      className={`fixed inset-0 -z-10 pointer-events-none transition-opacity duration-700 ease-out ${
+        ready ? "opacity-100" : "opacity-0"
+      }`}
+      aria-hidden="true"
+    >
       <Canvas frameloop={hidden ? "never" : "always"} camera={{ position: [0, CAM_HEIGHT, 0], fov: CAM_FOV, near: 0.1, far: 120 }} dpr={lite ? 1 : [1, 1.5]} gl={{ antialias: true, alpha: true, powerPreference: lite ? "low-power" : "high-performance" }}>
-        <Scene gates={gates} gateIds={gateIds} lite={lite} scrollTarget={scrollTarget} />
+        <Scene gates={gates} gateIds={gateIds} lite={lite} scrollTarget={scrollTarget} onReady={handleReady} />
       </Canvas>
     </div>,
     document.body
