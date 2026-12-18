@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ensureGsap, gsap, motionAllowed } from "@/lib/gsapConfig";
 import GridBackground from "@/components/GridBackground";
 import FloatingObject from "@/components/FloatingObject";
@@ -83,8 +83,8 @@ function SessionClock() {
   );
 }
 
-/** A hint for the driver waiting by the car; fades once he heads to it. */
-function CarHint({ touch }: { touch: boolean }) {
+/** A hint for the driver waiting by the car; fades in with the 3D scene and out once he heads to it. */
+function CarHint({ touch, visible }: { touch: boolean; visible: boolean }) {
   const [onTrack, setOnTrack] = useState(false);
   useEffect(() => {
     const done = () => setOnTrack(true);
@@ -94,7 +94,7 @@ function CarHint({ touch }: { touch: boolean }) {
   return (
     <p
       aria-hidden="true"
-      className={`label-mono transition-opacity duration-700 ${onTrack ? "opacity-0" : "opacity-100"}`}
+      className={`label-mono transition-opacity duration-700 ${visible && !onTrack ? "opacity-100" : "opacity-0"}`}
     >
       <span className="text-accent">{touch ? "TAP THE DRIVER" : "CLICK THE DRIVER"}</span> · OR JUST SCROLL
     </p>
@@ -114,6 +114,8 @@ export default function Hero() {
   const hydrated = useSyncExternalStore(noop, () => true, () => false);
   const show3d = hydrated && !reduced;
   const showReducedFallback = hydrated && reduced;
+  const [sceneReady, setSceneReady] = useState(false);
+  const handleSceneReady = useCallback(() => setSceneReady(true), []);
 
   useEffect(() => {
     const gsapInstance = ensureGsap();
@@ -134,7 +136,7 @@ export default function Hero() {
   return (
     <section className="relative min-h-[100svh] w-full overflow-hidden" aria-label="Introduction">
       <GridBackground />
-      {show3d && <TrackScene lite={!fine} />}
+      {show3d && <TrackScene lite={!fine} onReady={handleSceneReady} />}
       {showReducedFallback && (
         <>
           <StaticCurve />
@@ -191,7 +193,7 @@ export default function Hero() {
 
       {/* scroll cue */}
       <div className="page-pad absolute bottom-0 left-0 right-0 z-10 pb-8 md:pb-10 flex items-end justify-between gap-4">
-        {show3d ? <CarHint touch={!fine} /> : <span />}
+        {show3d ? <CarHint touch={!fine} visible={sceneReady} /> : <span />}
         {show3d && (
           <>
             {/* the 3D scene is mouse/touch only — describe it, and give
