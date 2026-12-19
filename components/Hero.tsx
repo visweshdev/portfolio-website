@@ -137,7 +137,9 @@ export default function Hero() {
         ease: "power3.out",
         stagger: 0.12,
         delay: 0.08,
-        clearProps: "filter,transform",
+        onComplete: () => {
+          gsapInstance.set(lines, { filter: "none" });
+        },
       }
     );
     return () => {
