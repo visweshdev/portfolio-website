@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { startCamera, type TrackPath } from "@/components/three/trackPath";
@@ -189,8 +189,58 @@ export type WheelRig = {
 
 export const WHEEL_RADIUS = 0.22; // in model units
 
+type AssemblyPart = {
+  offset: [number, number, number];
+  rot: [number, number, number];
+  delay: number;
+  duration: number;
+  phase: number;
+};
+
+// Exploded-view starting offsets in car-local space (+x nose, +y up, ±z sides).
+// Parts float disintegrated above/around the track on load, then lock together
+// in a staggered mechanical sequence: chassis → body/aero → wings → wheels.
+const F1_ASSEMBLY_PARTS: readonly AssemblyPart[] = [
+  // 0: chassis (core tub drops onto the racing line first)
+  { offset: [0, 0.65, 0], rot: [0.14, 0.22, -0.1], delay: 0.1, duration: 0.85, phase: 0.2 },
+  // 1: nose cone
+  { offset: [1.25, 0.45, 0], rot: [0.25, -0.3, 0.2], delay: 0.22, duration: 0.85, phase: 1.1 },
+  // 2: front wing (amber)
+  { offset: [1.95, 0.35, 0], rot: [0.3, -0.22, 0.18], delay: 0.48, duration: 0.85, phase: 2.3 },
+  // 3: airbox / engine cover
+  { offset: [-0.35, 1.25, 0.18], rot: [-0.22, 0.3, 0.18], delay: 0.26, duration: 0.85, phase: 3.1 },
+  // 4: cockpit halo
+  { offset: [0.15, 1.55, -0.22], rot: [0.4, -0.35, -0.25], delay: 0.34, duration: 0.85, phase: 4.0 },
+  // 5: rear wing (amber)
+  { offset: [-1.1, 1.38, 0], rot: [-0.35, 0.18, -0.28], delay: 0.52, duration: 0.85, phase: 5.2 },
+  // 6: rear wing pylon left
+  { offset: [-0.85, 0.78, 0.95], rot: [0.35, 0.2, -0.3], delay: 0.4, duration: 0.8, phase: 1.8 },
+  // 7: rear wing pylon right
+  { offset: [-0.85, 0.78, -0.95], rot: [-0.35, -0.2, -0.3], delay: 0.42, duration: 0.8, phase: 2.7 },
+  // 8–11: wheels (FL, FR, RL, RR — slide inward onto their hubs)
+  { offset: [0.55, 0.48, 1.35], rot: [0.45, 0.35, 0.5], delay: 0.58, duration: 0.85, phase: 0.7 },
+  { offset: [0.55, 0.48, -1.35], rot: [-0.45, -0.35, 0.5], delay: 0.62, duration: 0.85, phase: 1.9 },
+  { offset: [-0.65, 0.42, 1.48], rot: [0.4, -0.3, -0.5], delay: 0.66, duration: 0.85, phase: 3.5 },
+  { offset: [-0.65, 0.42, -1.48], rot: [-0.4, 0.3, -0.5], delay: 0.7, duration: 0.85, phase: 4.8 },
+];
+
+export const F1_ASSEMBLY_DURATION = 1.55;
+
 /** Wireframe F1 car, nose along +x. Drives the track in RacingCar.tsx. */
-export function F1Model({ wheels: rig }: { wheels?: WheelRig } = {}) {
+export function F1Model({
+  wheels: rig,
+  assemble = true,
+  accelerateRef,
+  progressRef,
+}: {
+  wheels?: WheelRig;
+  /** Starts converging from the exploded layout once true. */
+  assemble?: boolean;
+  /** Speeds up assembly if the visitor scrolls or sends the driver early. */
+  accelerateRef?: React.RefObject<boolean>;
+  /** Updated each frame with normalized assembly progress (0 → 1). */
+  progressRef?: React.RefObject<number>;
+} = {}) {
   const geo = useMemo(
     () => ({
       chassis: new THREE.BoxGeometry(2.1, 0.16, 0.44),
@@ -212,32 +262,101 @@ export function F1Model({ wheels: rig }: { wheels?: WheelRig } = {}) {
     [-0.78, -0.02, 0.42],
     [-0.78, -0.02, -0.42],
   ];
+
+  const rootRef = useRef<THREE.Group>(null);
+  const elapsed = useRef(0);
+  const done = useRef(false);
+
+  // Place parts in their disintegrated starting pose synchronously before the
+  // first painted frame (avoiding JSX position/rotation props so re-renders
+  // never snap assembled parts back to their exploded offsets).
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    for (let i = 0; i < F1_ASSEMBLY_PARTS.length; i++) {
+      const g = root.children[i];
+      if (!g) continue;
+      const spec = F1_ASSEMBLY_PARTS[i];
+      g.position.set(spec.offset[0], spec.offset[1], spec.offset[2]);
+      g.rotation.set(spec.rot[0], spec.rot[1], spec.rot[2]);
+    }
+  }, []);
+
+  useFrame(({ clock }, delta) => {
+    const root = rootRef.current;
+    if (done.current || !root) return;
+    const t = clock.elapsedTime;
+    if (assemble) {
+      const speed = accelerateRef?.current ? 3.5 : 1;
+      elapsed.current += Math.min(delta, 0.05) * speed;
+    }
+
+    const finished = elapsed.current >= F1_ASSEMBLY_DURATION;
+    for (let i = 0; i < F1_ASSEMBLY_PARTS.length; i++) {
+      const g = root.children[i];
+      if (!g) continue;
+      if (finished) {
+        g.position.set(0, 0, 0);
+        g.rotation.set(0, 0, 0);
+        continue;
+      }
+      const spec = F1_ASSEMBLY_PARTS[i];
+      const u = THREE.MathUtils.clamp((elapsed.current - spec.delay) / spec.duration, 0, 1);
+      const rem = Math.pow(1 - u, 4); // quartic ease-out into exact lock
+      const drift = Math.sin(t * 2.2 + spec.phase) * 0.04 * rem;
+      g.position.set(spec.offset[0] * rem, spec.offset[1] * rem + drift, spec.offset[2] * rem);
+      g.rotation.set(spec.rot[0] * rem, spec.rot[1] * rem, spec.rot[2] * rem);
+    }
+
+    if (progressRef) {
+      progressRef.current = finished ? 1 : Math.min(elapsed.current / F1_ASSEMBLY_DURATION, 1);
+    }
+    if (finished) done.current = true;
+  });
+
   return (
-    <group>
-      <Outline geometry={geo.chassis} />
-      <Outline geometry={geo.nose} position={[1.48, -0.02, 0]} rotation={[0, 0, -Math.PI / 2]} />
-      <Outline geometry={geo.frontWing} color={ACCENT} opacity={0.9} position={[1.85, -0.08, 0]} />
-      <Outline geometry={geo.airbox} position={[-0.35, 0.2, 0]} />
-      <Outline geometry={geo.halo} position={[0.2, 0.1, 0]} rotation={[0, Math.PI / 2, 0]} />
-      <Outline geometry={geo.rearWing} color={ACCENT} opacity={0.9} position={[-1.05, 0.42, 0]} />
-      <Outline geometry={geo.post} position={[-1.05, 0.22, 0.25]} />
-      <Outline geometry={geo.post} position={[-1.05, 0.22, -0.25]} />
+    <group ref={rootRef}>
+      <group>
+        <Outline geometry={geo.chassis} />
+      </group>
+      <group>
+        <Outline geometry={geo.nose} position={[1.48, -0.02, 0]} rotation={[0, 0, -Math.PI / 2]} />
+      </group>
+      <group>
+        <Outline geometry={geo.frontWing} color={ACCENT} opacity={0.9} position={[1.85, -0.08, 0]} />
+      </group>
+      <group>
+        <Outline geometry={geo.airbox} position={[-0.35, 0.2, 0]} />
+      </group>
+      <group>
+        <Outline geometry={geo.halo} position={[0.2, 0.1, 0]} rotation={[0, Math.PI / 2, 0]} />
+      </group>
+      <group>
+        <Outline geometry={geo.rearWing} color={ACCENT} opacity={0.9} position={[-1.05, 0.42, 0]} />
+      </group>
+      <group>
+        <Outline geometry={geo.post} position={[-1.05, 0.22, 0.25]} />
+      </group>
+      <group>
+        <Outline geometry={geo.post} position={[-1.05, 0.22, -0.25]} />
+      </group>
       {wheels.map((p, i) => (
-        // outer group steers (front wheels only), inner group rolls
-        <group
-          key={i}
-          position={p}
-          ref={(el) => {
-            if (rig && i < 2) rig.steer[i] = el;
-          }}
-        >
+        <group key={i}>
+          {/* outer group steers (front wheels only), inner group rolls */}
           <group
+            position={p}
             ref={(el) => {
-              if (rig) rig.spin[i] = el;
+              if (rig && i < 2) rig.steer[i] = el;
             }}
           >
-            <Outline geometry={geo.wheel} rotation={[Math.PI / 2, 0, 0]} />
-            <Outline geometry={geo.spoke} color={ACCENT} opacity={0.75} />
+            <group
+              ref={(el) => {
+                if (rig) rig.spin[i] = el;
+              }}
+            >
+              <Outline geometry={geo.wheel} rotation={[Math.PI / 2, 0, 0]} />
+              <Outline geometry={geo.spoke} color={ACCENT} opacity={0.75} />
+            </group>
           </group>
         </group>
       ))}

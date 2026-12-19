@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { F1Model, WHEEL_RADIUS, type WheelRig } from "@/components/three/HeroObjects";
@@ -126,11 +126,13 @@ export default function RacingCar({
   camU,
   gates,
   gateIds,
+  ready = true,
 }: {
   track: TrackPath;
   camU: React.RefObject<number>;
   gates: number[];
   gateIds: string[];
+  ready?: boolean;
 }) {
   // read inside the frame loop, so keep the latest in a ref
   const gatesRef = useRef({ gates, gateIds });
@@ -144,7 +146,19 @@ export default function RacingCar({
   const seatedRig = useMemo(() => emptyRig(), []);
   const wheels = useMemo<WheelRig>(() => ({ spin: [], steer: [] }), []);
   const light = useRef<THREE.MeshBasicMaterial>(null);
+  const rainLight = useRef<THREE.Group>(null);
+  const assemblyProgress = useRef(0);
+  const accelerateAssembly = useRef(false);
+  const assemblyFlash = useRef(0);
+  const assemblyFlashed = useRef(false);
   const rig = useMemo(() => emptyRig(), []);
+
+  useLayoutEffect(() => {
+    if (!rainLight.current) return;
+    rainLight.current.visible = false;
+    rainLight.current.scale.setScalar(0.15);
+    rainLight.current.position.set(-1.78, 0.47, 0);
+  }, []);
   const camera = useThree((state) => state.camera);
 
   const v = useMemo(
@@ -238,12 +252,12 @@ export default function RacingCar({
     document.body.appendChild(el);
     bubble.current = el;
 
-    // say hello shortly after the scene mounts
+    // say hello right after the F1 car finishes assembling
     const greetTimer = window.setTimeout(() => {
       if (st.current.mode !== "parked") return;
       const touch = window.matchMedia("(pointer: coarse)").matches;
       say(touch ? "Tap me — let's go for a lap." : "Hey! Click me.", 3.5);
-    }, 900);
+    }, 1850);
 
     const near = (e: Point, obj: THREE.Object3D | null, radius: number, lift = 0) => {
       if (!obj || !obj.visible || overPageUi(e)) return false;
@@ -503,10 +517,28 @@ export default function RacingCar({
     for (const w of wheels.spin) if (w) w.rotation.z = s.wheelSpin;
     for (const w of wheels.steer) if (w) w.rotation.y = s.steer;
 
+    accelerateAssembly.current = s.mode !== "parked";
+    const ap = assemblyProgress.current;
+    if (ap >= 0.98 && !assemblyFlashed.current) {
+      assemblyFlashed.current = true;
+      assemblyFlash.current = 1;
+    }
+    assemblyFlash.current *= Math.pow(0.08, delta);
+
+    if (rainLight.current) {
+      const k = THREE.MathUtils.clamp((ap - 0.72) / 0.26, 0, 1);
+      const ease = 1 - Math.pow(1 - k, 3);
+      rainLight.current.visible = k > 0.01;
+      rainLight.current.scale.setScalar(0.15 + 0.85 * ease);
+      rainLight.current.position.set(-1.18 - 0.6 * (1 - ease), 0.12 + 0.35 * (1 - ease), 0);
+    }
+
     if (light.current) {
       const moving = s.mode === "racing" ? Math.abs(s.speed) * 4 : 0;
       const waiting = s.mode === "parked" || s.mode === "walking" || s.mode === "finished" ? 0 : 0.1;
-      light.current.opacity = 0.12 + waiting + Math.min(moving + s.rev * 0.6, 0.65);
+      const ignite = THREE.MathUtils.clamp((ap - 0.78) / 0.2, 0, 1);
+      light.current.opacity =
+        ignite * (0.12 + waiting + Math.min(moving + s.rev * 0.6 + assemblyFlash.current * 0.45, 0.75));
     }
   });
 
@@ -683,23 +715,30 @@ export default function RacingCar({
       <group ref={car}>
         {/* lookAt points +z down the track; the model's nose is +x */}
         <group rotation={[0, -Math.PI / 2, 0]} scale={SCALE}>
-          <F1Model wheels={wheels} />
-          {/* rear rain light, the way a real F1 car glows from behind */}
-          <mesh position={[-1.18, 0.12, 0]}>
-            <sphereGeometry args={[0.07, 10, 10]} />
-            <meshBasicMaterial color="#ff2a1f" toneMapped={false} />
-          </mesh>
-          <mesh position={[-1.18, 0.12, 0]}>
-            <sphereGeometry args={[0.32, 12, 12]} />
-            <meshBasicMaterial
-              ref={light}
-              color="#ff2a1f"
-              transparent
-              opacity={0.12}
-              blending={THREE.AdditiveBlending}
-              depthWrite={false}
-            />
-          </mesh>
+          <F1Model
+            wheels={wheels}
+            assemble={ready}
+            accelerateRef={accelerateAssembly}
+            progressRef={assemblyProgress}
+          />
+          {/* rear rain light — locks into the tail and ignites as assembly completes */}
+          <group ref={rainLight}>
+            <mesh>
+              <sphereGeometry args={[0.07, 10, 10]} />
+              <meshBasicMaterial color="#ff2a1f" toneMapped={false} />
+            </mesh>
+            <mesh>
+              <sphereGeometry args={[0.32, 12, 12]} />
+              <meshBasicMaterial
+                ref={light}
+                color="#ff2a1f"
+                transparent
+                opacity={0}
+                blending={THREE.AdditiveBlending}
+                depthWrite={false}
+              />
+            </mesh>
+          </group>
         </group>
         {/* him, once he's in: head and shoulders above the cockpit */}
         <group ref={seatedDriver} visible={false} position={[0, -0.375, -0.03]} scale={0.495}>

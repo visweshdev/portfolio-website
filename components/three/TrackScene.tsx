@@ -356,11 +356,12 @@ function PrecompileShaders({ onReady }: { onReady: () => void }) {
   return null;
 }
 
-function Scene({ gates, gateIds, lite, scrollTarget, onReady }: {
+function Scene({ gates, gateIds, lite, scrollTarget, ready, onReady }: {
   gates: number[];
   gateIds: string[];
   lite: boolean;
   scrollTarget: React.RefObject<number>;
+  ready: boolean;
   onReady: () => void;
 }) {
   const track = useMemo(() => buildTrack(), []);
@@ -405,7 +406,7 @@ function Scene({ gates, gateIds, lite, scrollTarget, onReady }: {
       <Gates track={track} gates={gates} camU={camU} />
       <FinishLine track={track} />
       <Pulse track={track} camU={camU} trigger={pulseTrigger} glowRef={glowRef} />
-      <RacingCar track={track} camU={camU} gates={gates} gateIds={gateIds} />
+      <RacingCar track={track} camU={camU} gates={gates} gateIds={gateIds} ready={ready} />
       <HeroObjects track={track} pointer={pointer} />
       <gridHelper args={[400, 140, "#2a2925", "#1a1a17"]} position={[0, -1.4, -80]} />
     </>
@@ -491,7 +492,7 @@ export default function TrackScene({ lite = false, onReady }: { lite?: boolean; 
       aria-hidden="true"
     >
       <Canvas frameloop={hidden ? "never" : "always"} camera={{ position: [0, CAM_HEIGHT, 0], fov: CAM_FOV, near: 0.1, far: 120 }} dpr={lite ? 1 : [1, 1.5]} gl={{ antialias: true, alpha: true, powerPreference: lite ? "low-power" : "high-performance" }}>
-        <Scene gates={gates} gateIds={gateIds} lite={lite} scrollTarget={scrollTarget} onReady={handleReady} />
+        <Scene gates={gates} gateIds={gateIds} lite={lite} scrollTarget={scrollTarget} ready={ready} onReady={handleReady} />
       </Canvas>
     </div>,
     document.body
