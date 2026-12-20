@@ -25,12 +25,14 @@ export default function SkillsTicker() {
     if (!track || !band || !row || !motionAllowed()) return;
     ensureGsap();
     const setX = gsap.quickSetter(track, "x", "px");
+    const setSkew = gsap.quickSetter(track, "skewX", "deg");
 
     let x = 0;
     let dir = -1;
     let lastY = window.scrollY;
     let width = row.getBoundingClientRect().width;
     let boost = 0;
+    let skew = 0;
     // drag state: while held, the band follows the pointer; on release it
     // keeps the throw's momentum and decays back into its normal drift
     let dragging = false;
@@ -96,10 +98,16 @@ export default function SkillsTicker() {
       if (dy !== 0) dir = dy > 0 ? -1 : 1;
       // scroll velocity in px/s, eased so the band doesn't jitter
       const target = Math.min(Math.abs(dy) / Math.max(dt, 0.001), 4000) / 4000;
-      boost += (target - boost) * 0.1;
+      const damp = 1 - Math.pow(0.9, dt * 60);
+      boost += (target - boost) * damp;
       throwVelocity *= Math.pow(0.05, dt); // momentum fades within ~a second
-      x = wrap(x + dir * (BASE_SPEED + boost * MAX_BOOST) * dt + throwVelocity * dt);
+      const velocity = dir * (BASE_SPEED + boost * MAX_BOOST) + throwVelocity;
+      x = wrap(x + velocity * dt);
+      // subtle kinetic lean proportional to band speed
+      const targetSkew = Math.max(-5.5, Math.min(5.5, -velocity * 0.004));
+      skew += (targetSkew - skew) * damp;
       setX(x);
+      setSkew(Math.abs(skew) < 0.05 ? 0 : skew);
     }
 
     const visibility = new IntersectionObserver(([entry]) => {
@@ -149,7 +157,7 @@ export default function SkillsTicker() {
     <section
       aria-label="Skills"
       data-cursor="drag"
-      className="relative py-10 md:py-14 overflow-hidden border-y border-fg-faint/25 bg-bg/75 select-none cursor-grab data-[dragging]:cursor-grabbing"
+      className="ticker-band relative py-10 md:py-14 overflow-hidden border-y border-fg-faint/25 bg-bg/75 select-none cursor-grab data-[dragging]:cursor-grabbing"
       style={{ touchAction: "pan-y" }}
     >
       <div ref={trackRef} className="ticker-track flex w-max">
