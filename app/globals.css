@@ -184,38 +184,77 @@ a {
 }
 
 /* ---------------------------------- */
-/* Custom cursor                      */
+/* Custom cursor (dot + trailing ring)*/
 /* ---------------------------------- */
-.cursor-dot {
-  --cursor-size: 14px;
+.cursor-dot,
+.cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  /* above page content and overlays */
+  z-index: 400;
+  opacity: 0;
+  will-change: transform;
+}
+
+.cursor-dot {
+  --cursor-size: 7px;
   width: var(--cursor-size);
   height: var(--cursor-size);
   margin-left: calc(var(--cursor-size) / -2);
   margin-top: calc(var(--cursor-size) / -2);
-  border-radius: 999px;
-  background: rgba(110, 110, 110, 0.55);
-  pointer-events: none;
-  /* above page content and overlays */
-  z-index: 400;
-  will-change: transform;
-  transition: width 0.2s var(--ease-out-soft), height 0.2s var(--ease-out-soft),
-    margin 0.2s var(--ease-out-soft), background-color 0.2s var(--ease-out-soft);
+  background: rgba(245, 245, 240, 0.88);
+  transition: width 0.22s var(--ease-out-expo), height 0.22s var(--ease-out-expo),
+    margin 0.22s var(--ease-out-expo), background-color 0.22s var(--ease-out-soft);
+}
+
+.cursor-ring {
+  --ring-size: 30px;
+  width: var(--ring-size);
+  height: var(--ring-size);
+  margin-left: calc(var(--ring-size) / -2);
+  margin-top: calc(var(--ring-size) / -2);
+  border: 1px solid rgba(245, 245, 240, 0.28);
+  background: transparent;
+  transition: width 0.28s var(--ease-out-expo), height 0.28s var(--ease-out-expo),
+    margin 0.28s var(--ease-out-expo), border-color 0.25s var(--ease-out-soft),
+    background-color 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);
 }
 
 .cursor-dot[data-hovering],
 html.hero-object-hover .cursor-dot,
 html.car-hover .cursor-dot {
-  --cursor-size: 22px;
-  background: rgba(110, 110, 110, 0.7);
+  --cursor-size: 5px;
+  background: var(--color-accent);
 }
 
-/* Canvas objects signal hover on the root because they have no DOM element. */
-html.hero-object-hover .cursor-dot,
-html.car-hover .cursor-dot {
-  background: rgba(232, 163, 61, 0.45);
+.cursor-ring[data-hovering],
+html.hero-object-hover .cursor-ring,
+html.car-hover .cursor-ring {
+  --ring-size: 44px;
+  border-color: rgba(232, 163, 61, 0.65);
+  background: rgba(232, 163, 61, 0.08);
+  box-shadow: 0 0 18px -4px rgba(232, 163, 61, 0.35);
+}
+
+.cursor-ring[data-hovering="drag"] {
+  --ring-size: 48px;
+  border-style: dashed;
+  border-color: rgba(232, 163, 61, 0.78);
+  background: rgba(232, 163, 61, 0.1);
+}
+
+.cursor-ring[data-pressed] {
+  --ring-size: 24px;
+  border-color: var(--color-accent);
+  background: rgba(232, 163, 61, 0.16);
+}
+
+.cursor-dot[data-pressed] {
+  --cursor-size: 9px;
+  background: var(--color-accent);
 }
 
 .has-custom-cursor,
@@ -323,13 +362,17 @@ button:focus-visible,
     translateZ(calc(var(--print-depth) * var(--photo-wall-unit)))
     translateY(calc(var(--print-height) * var(--photo-wall-unit)))
     rotateZ(var(--print-rotation)) scale(var(--print-scale));
-  transition: transform 160ms ease-out;
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
+  transition: transform 340ms var(--ease-out-expo), box-shadow 340ms var(--ease-out-expo);
   animation: photo-wall-float 9s ease-in-out var(--print-delay) infinite paused;
 }
 
 .photo-wall-viewport:not([data-dragging]) .photo-wall-print:is(:hover, :focus-visible) {
-  --print-depth: -6.4;
-  --print-scale: 1.06;
+  --print-depth: -6.3;
+  --print-scale: 1.07;
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(232, 163, 61, 0.45);
 }
 
 .photo-wall-print:focus-visible {
@@ -367,11 +410,17 @@ button:focus-visible,
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.35s var(--ease-out-soft);
-  background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    rgba(245, 245, 240, 0.1),
-    transparent 55%
-  );
+  background:
+    radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(245, 245, 240, 0.13),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at var(--glare-x, 50%) var(--glare-y, 50%),
+      rgba(232, 163, 61, 0.08),
+      transparent 68%
+    );
 }
 .tilt[data-tilting] .tilt__glare {
   opacity: 1;
@@ -403,11 +452,19 @@ button:focus-visible,
 /* ---------------------------------- */
 /* Skills ticker / finish line        */
 /* ---------------------------------- */
+.ticker-band {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
 .ticker-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--color-fg-subtle);
 }
 @media (prefers-reduced-motion: reduce) {
+  .ticker-band {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
   .ticker-track {
     width: auto;
     flex-wrap: wrap;
@@ -700,4 +757,67 @@ main section[id] {
 }
 .driver-bubble.is-on {
   opacity: 1;
+}
+
+/* ---------------------------------- */
+/* Nav link sweep & modal entrances   */
+/* ---------------------------------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.32s var(--ease-out-expo);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.mobile-nav-panel {
+  animation: mobile-nav-in 0.28s var(--ease-out-expo) both;
+}
+@keyframes mobile-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  animation: modal-fade 0.28s var(--ease-out-soft) both;
+}
+.modal-panel {
+  animation: modal-pop 0.42s var(--ease-out-expo) both;
+}
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
