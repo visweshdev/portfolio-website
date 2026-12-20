@@ -1,15 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ensureGsap, gsap } from "@/lib/gsapConfig";
-import { useReducedMotion } from "@/lib/useReducedMotion";
+import { useRichMotion } from "@/lib/useRichMotion";
 
 /**
- * Wraps a button/link so it drifts slightly toward the cursor on
- * approach and springs back on leave — a small, tactile "this thing is
- * alive" moment on the site's key calls to action. Inert under
- * prefers-reduced-motion (the wrapped element still works normally,
- * it just doesn't move).
+ * Wraps a button/link so it drifts smoothly toward the cursor on approach
+ * using allocation-free `quickTo` tweens and springs back cleanly on leave.
+ * Inert on touch devices and under prefers-reduced-motion.
  */
 export default function Magnetic({
   children,
@@ -21,27 +19,41 @@ export default function Magnetic({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
+  const rich = useRichMotion();
 
-  function onMove(e: React.MouseEvent<HTMLDivElement>) {
-    if (reducedMotion) return;
+  useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const x = (e.clientX - rect.left - rect.width / 2) * strength;
-    const y = (e.clientY - rect.top - rect.height / 2) * strength;
+    if (!el || !rich) return;
     ensureGsap();
-    gsap.to(el, { x, y, duration: 0.3, ease: "power3.out" });
-  }
 
-  function onLeave() {
-    if (reducedMotion) return;
-    ensureGsap();
-    gsap.to(ref.current, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.4)" });
-  }
+    const moveX = gsap.quickTo(el, "x", { duration: 0.32, ease: "power3.out" });
+    const moveY = gsap.quickTo(el, "y", { duration: 0.32, ease: "power3.out" });
+
+    function onMove(e: PointerEvent) {
+      if (e.pointerType !== "mouse") return;
+      const rect = el!.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * strength;
+      const y = (e.clientY - rect.top - rect.height / 2) * strength;
+      moveX(x);
+      moveY(y);
+    }
+
+    function onLeave() {
+      gsap.to(el, { x: 0, y: 0, duration: 0.75, ease: "elastic.out(1, 0.45)", overwrite: "auto" });
+    }
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      gsap.killTweensOf(el);
+      gsap.set(el, { clearProps: "transform" });
+    };
+  }, [rich, strength]);
 
   return (
-    <div ref={ref} className={`inline-block ${className}`} onMouseMove={onMove} onMouseLeave={onLeave}>
+    <div ref={ref} className={`inline-block will-change-transform ${className}`}>
       {children}
     </div>
   );

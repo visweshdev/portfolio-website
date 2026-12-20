@@ -36,12 +36,17 @@ export default function HoverDistort({
 
     let energy = 0;
     let raf = 0;
+    let lastFrame = 0;
     let last: { x: number; y: number; t: number } | null = null;
 
-    function render() {
-      energy *= 0.9;
-      if (energy < 0.01) {
+    function render(now: number) {
+      const dt = lastFrame ? Math.min((now - lastFrame) / 1000, 0.05) : 1 / 60;
+      lastFrame = now;
+      // frame-rate independent exponential decay (~0.9 per 60Hz frame)
+      energy *= Math.pow(0.9, dt * 60);
+      if (energy < 0.008) {
         energy = 0;
+        lastFrame = 0;
         el!.style.filter = "";
         raf = 0;
         return;
@@ -51,7 +56,7 @@ export default function HoverDistort({
       red!.setAttribute("dx", String(energy * MAX_SPLIT));
       blue!.setAttribute("dx", String(-energy * MAX_SPLIT));
       // let the ripple pattern drift so it reads as liquid, not a fixed warp
-      const t = performance.now() / 1000;
+      const t = now / 1000;
       noise!.setAttribute("baseFrequency", `${0.008 + Math.sin(t) * 0.002} ${0.03 + Math.cos(t * 0.8) * 0.006}`);
       raf = requestAnimationFrame(render);
     }

@@ -30,14 +30,16 @@ export default function Tilt({
     const el = ref.current;
     if (!el || !rich) return;
     ensureGsap();
-    gsap.set(el, { transformPerspective: 900 });
-    const rotX = gsap.quickTo(el, "rotationX", { duration: 0.5, ease: "power3" });
-    const rotY = gsap.quickTo(el, "rotationY", { duration: 0.5, ease: "power3" });
+    gsap.set(el, { transformPerspective: 1000 });
+    const rotX = gsap.quickTo(el, "rotationX", { duration: 0.45, ease: "power3.out" });
+    const rotY = gsap.quickTo(el, "rotationY", { duration: 0.45, ease: "power3.out" });
+    const scaleTo = gsap.quickTo(el, "scale", { duration: 0.45, ease: "power3.out" });
     let pressed = false;
 
     function settle() {
       rotX(0);
       rotY(0);
+      scaleTo(1);
       delete el!.dataset.tilting;
     }
     function onMove(e: PointerEvent) {
@@ -47,6 +49,7 @@ export default function Tilt({
       const ny = (e.clientY - r.top) / r.height - 0.5;
       rotY(nx * max * 2);
       rotX(-ny * max * 2);
+      scaleTo(1.012);
       el!.style.setProperty("--glare-x", `${(nx + 0.5) * 100}%`);
       el!.style.setProperty("--glare-y", `${(ny + 0.5) * 100}%`);
       el!.dataset.tilting = "true";
