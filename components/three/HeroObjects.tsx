@@ -70,7 +70,7 @@ function Floater({
   const ref = useRef<THREE.Group>(null);
   const glow = useRef<THREE.Mesh<THREE.SphereGeometry, THREE.MeshBasicMaterial>>(null);
   const camera = useThree((state) => state.camera);
-  const state = useRef({ hover: 0, isHovered: false, spin: 0, spinVel: 0, flash: 0 });
+  const state = useRef({ hover: 0, isHovered: false, spin: 0, spinVel: 0, flash: 0, age: 0 });
 
   useEffect(() => {
     const ray = new THREE.Raycaster();
@@ -117,23 +117,35 @@ function Floater({
     const g = ref.current;
     if (!g) return;
     const st = state.current;
+    const dt = Math.min(delta, 0.05);
     const t = clock.elapsedTime;
-    st.hover += ((st.isHovered ? 1 : 0) - st.hover) * 0.12;
-    st.spin += st.spinVel * delta;
-    st.spinVel *= Math.pow(0.15, delta); // spin dies away over ~a second
-    st.spin *= Math.pow(0.35, delta); // …and the model eases back to facing you
-    st.flash *= Math.pow(0.02, delta);
+    st.age += dt;
+    // gentle staggered settle-in alongside the F1 car assembly
+    const enterDelay = (phase % 3) * 0.14;
+    const enterU = THREE.MathUtils.clamp((st.age - enterDelay) / 1.15, 0, 1);
+    const enterEase = 1 - Math.pow(1 - enterU, 4);
+
+    // frame-rate independent smoothing (behaves identically on 60Hz, 120Hz, 144Hz)
+    const hoverDamp = 1 - Math.pow(0.88, dt * 60);
+    const rotYDamp = 1 - Math.pow(0.92, dt * 60);
+    const rotXDamp = 1 - Math.pow(0.95, dt * 60);
+
+    st.hover += ((st.isHovered ? 1 : 0) - st.hover) * hoverDamp;
+    st.spin += st.spinVel * dt;
+    st.spinVel *= Math.pow(0.15, dt); // spin dies away over ~a second
+    st.spin *= Math.pow(0.35, dt); // …and the model eases back to facing you
+    st.flash *= Math.pow(0.02, dt);
 
     g.position.x = position[0];
-    g.position.y = position[1] + Math.sin(t * 0.8 + phase) * 0.15 + st.hover * 0.15;
+    g.position.y = position[1] + Math.sin(t * 0.8 + phase) * 0.15 + st.hover * 0.15 - (1 - enterEase) * 0.55;
     g.position.z = position[2] + st.hover * 0.6; // lifts toward the camera
-    g.scale.setScalar(scale * (1 + st.hover * 0.18 + st.flash * 0.15));
-    const targetY = baseYaw + pointer.current.x * 0.7 + st.spin;
+    g.scale.setScalar(scale * (0.65 + 0.35 * enterEase) * (1 + st.hover * 0.18 + st.flash * 0.15));
+    const targetY = baseYaw + pointer.current.x * 0.7 + st.spin + (1 - enterEase) * 0.6;
     const targetX = pointer.current.y * 0.4;
-    g.rotation.y += (targetY - g.rotation.y) * 0.08;
-    g.rotation.x += (targetX - g.rotation.x) * 0.05;
+    g.rotation.y += (targetY - g.rotation.y) * rotYDamp;
+    g.rotation.x += (targetX - g.rotation.x) * rotXDamp;
     if (glow.current) {
-      const opacity = st.hover * 0.12 + st.flash * 0.35;
+      const opacity = st.hover * 0.14 + st.flash * 0.38;
       glow.current.visible = opacity > 0.0001;
       glow.current.material.opacity = opacity;
     }

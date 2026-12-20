@@ -373,10 +373,13 @@ export default function RacingCar({
     const camNow = camU.current;
     if (s.prevU < 0) s.prevU = camNow;
 
+    const dt = Math.min(delta, 0.05);
+    const frameSteps = dt * 60;
+
     // camera speed along the track (fraction per second), smoothed
     const vel = (camNow - s.prevU) / Math.max(delta, 1 / 240);
     s.prevU = camNow;
-    s.speed += (vel - s.speed) * 0.1;
+    s.speed += (vel - s.speed) * (1 - Math.pow(0.9, frameSteps));
 
     // first frame: car waiting on the line, him standing beside it
     if (!s.placed) {
@@ -438,7 +441,7 @@ export default function RacingCar({
 
     // ---- the racing-line pose (used while merging and racing) ----
     const targetExtra = THREE.MathUtils.clamp(s.speed * 0.5, MIN_EXTRA_LEAD, MAX_EXTRA_LEAD);
-    s.extra += (targetExtra - s.extra) * 0.04;
+    s.extra += (targetExtra - s.extra) * (1 - Math.pow(0.96, frameSteps));
     s.rev *= Math.pow(0.12, delta);
     const u = Math.min(camNow + s.lead + s.extra + s.rev * 0.012, 0.995);
 
@@ -464,7 +467,7 @@ export default function RacingCar({
     if (bend < -Math.PI) bend += Math.PI * 2;
     const pace = Math.min(Math.abs(s.speed) * 30, 1);
     const targetDrift = s.mode === "racing" ? THREE.MathUtils.clamp(bend * pace * 5, -0.6, 0.6) : 0;
-    s.drift += (targetDrift - s.drift) * 0.06;
+    s.drift += (targetDrift - s.drift) * (1 - Math.pow(0.94, frameSteps));
 
     const idle = Math.sin(t * 38) * (0.004 + s.rev * 0.02);
     const slide = -s.drift * 0.35; // body slides toward the outside of the bend
@@ -513,7 +516,7 @@ export default function RacingCar({
     if (Math.abs(travelled) < 1) s.wheelSpin -= travelled / (WHEEL_RADIUS * SCALE);
     const moving = s.mode === "racing" || s.mode === "merging" || s.mode === "finishing";
     const targetSteer = moving ? THREE.MathUtils.clamp(bend * 4 - s.drift * 0.6, -0.45, 0.45) : 0;
-    s.steer += (targetSteer - s.steer) * 0.15;
+    s.steer += (targetSteer - s.steer) * (1 - Math.pow(0.85, frameSteps));
     for (const w of wheels.spin) if (w) w.rotation.z = s.wheelSpin;
     for (const w of wheels.steer) if (w) w.rotation.y = s.steer;
 
@@ -576,12 +579,14 @@ export default function RacingCar({
           // no mouse (touch): glance around now and then
           yaw = Math.sin(t * 0.5) * 0.35 * Math.max(0, Math.sin(t * 0.23));
         }
-        head.rotation.y += (yaw - head.rotation.y) * 0.12;
-        head.rotation.x += (pitch - head.rotation.x) * 0.12;
+        const headDamp = 1 - Math.pow(0.88, Math.min(delta, 0.05) * 60);
+        head.rotation.y += (yaw - head.rotation.y) * headDamp;
+        head.rotation.x += (pitch - head.rotation.x) * headDamp;
       }
       // hover him and he waves back (and he waves goodbye at the finish)
       s.bye = Math.max(0, s.bye - delta);
-      s.wave += ((s.hoverMan || s.holding || s.bye > 0 ? 1 : 0) - s.wave) * 0.12;
+      const waveDamp = 1 - Math.pow(0.88, Math.min(delta, 0.05) * 60);
+      s.wave += ((s.hoverMan || s.holding || s.bye > 0 ? 1 : 0) - s.wave) * waveDamp;
       const waveZ = -2.55 + Math.sin(t * 11) * 0.32;
       if (lArm) lArm.rotation.set(0.12 * (1 - s.wave), 0, 0.16); // hand toward the pocket
       if (rArm) rArm.rotation.set(0, 0, THREE.MathUtils.lerp(-0.07 + Math.sin(t * 1.6) * 0.01, waveZ, s.wave));
