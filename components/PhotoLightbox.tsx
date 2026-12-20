@@ -26,7 +26,7 @@ export default function PhotoLightbox({ photo, onClose }: { photo: Photo; onClos
       aria-label={photo.caption}
       tabIndex={-1}
       data-lenis-prevent
-      className="fixed inset-0 z-[100] bg-bg/[0.97] flex flex-col items-center justify-center px-4 py-16 outline-none"
+      className="modal-backdrop fixed inset-0 z-[100] bg-bg/[0.97] flex flex-col items-center justify-center px-4 py-16 outline-none"
       onClick={(e) => {
         if (e.target === e.currentTarget) closeWithSound();
       }}
@@ -42,11 +42,11 @@ export default function PhotoLightbox({ photo, onClose }: { photo: Photo; onClos
       </button>
 
       {photo.src && (
-        <div className="relative w-full max-w-5xl h-[75svh]" onClick={closeWithSound}>
+        <div className="modal-panel relative w-full max-w-5xl h-[75svh]" onClick={closeWithSound}>
           <Image src={photo.src} alt={photo.caption} fill quality={95} sizes="(max-width: 1024px) 100vw, 1024px" className="object-contain" />
         </div>
       )}
-      <p className="mt-5 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 text-center">
+      <p className="modal-panel mt-5 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 text-center">
         <span className="font-hand text-2xl text-fg">{photo.caption}</span>
         <span className="label-mono">{CATEGORY_LABEL[photo.category]} · {photo.year}</span>
       </p>
