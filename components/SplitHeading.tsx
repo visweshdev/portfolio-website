@@ -35,10 +35,14 @@ export default function SplitHeading({
         // a re-split after the entrance (resize, late font) just shows the text
         if (played) return;
         return gsap.from(self.words, {
-          yPercent: 110,
-          duration: 0.9,
+          yPercent: 105,
+          opacity: 0,
+          rotate: 1.2,
+          transformOrigin: "left bottom",
+          duration: 0.95,
           ease: "expo.out",
-          stagger: 0.035,
+          stagger: 0.032,
+          clearProps: "transform,opacity",
           scrollTrigger: { trigger: el, start: "top 88%", once: true },
           onStart: () => {
             played = true;

@@ -30,23 +30,29 @@ export default function Reveal({ children, className = "", y = 28, delay = 0, as
       return;
     }
 
-    gsapInstance.set(el, { opacity: 0, y });
+    gsapInstance.set(el, { opacity: 0, y, scale: 0.985 });
+    let tween: gsap.core.Tween | null = null;
     const trigger = ScrollTrigger.create({
       trigger: el,
       start: "top 88%",
       once: true,
       onEnter: () => {
-        gsap.to(el, {
+        tween = gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          scale: 1,
+          duration: 0.95,
           delay,
           ease: "expo.out",
+          clearProps: "transform",
         });
       },
     });
 
-    return () => trigger.kill();
+    return () => {
+      trigger.kill();
+      tween?.kill();
+    };
   }, [y, delay]);
 
   const Comp = as;

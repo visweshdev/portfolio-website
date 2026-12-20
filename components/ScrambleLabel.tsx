@@ -18,15 +18,21 @@ export default function ScrambleLabel({ text, className = "" }: { text: string; 
     const el = ref.current;
     if (!el || !motionAllowed()) return;
     const g = ensureGsap();
-    const tween = g.to(el, {
-      duration: 1.1,
-      paused: true,
-      scrambleText: { text, chars: CHARS, revealDelay: 0.3, speed: 0.6 },
-    });
-    const trigger = ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => void tween.play() });
+    const tl = g.timeline({ paused: true });
+    tl.to(el, {
+      duration: 0.95,
+      color: "var(--color-accent-soft)",
+      scrambleText: { text, chars: CHARS, revealDelay: 0.18, speed: 0.7 },
+    }).to(el, {
+      clearProps: "color",
+      duration: 0.45,
+      ease: "power2.out",
+    }, "-=0.25");
+    const trigger = ScrollTrigger.create({ trigger: el, start: "top 92%", once: true, onEnter: () => void tl.play() });
     return () => {
       trigger.kill();
-      tween.kill();
+      tl.kill();
+      g.set(el, { clearProps: "color" });
       el.textContent = text;
     };
   }, [text]);
