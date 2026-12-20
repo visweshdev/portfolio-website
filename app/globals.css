@@ -184,77 +184,74 @@ a {
 }
 
 /* ---------------------------------- */
-/* Custom cursor (dot + trailing ring)*/
+/* Custom scrollbar                   */
 /* ---------------------------------- */
-.cursor-dot,
-.cursor-ring {
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 245, 240, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+::-webkit-scrollbar-thumb:active {
+  background: var(--color-accent-soft);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+::-webkit-scrollbar-corner {
+  background: var(--color-bg);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 245, 240, 0.2) var(--color-bg);
+  }
+}
+
+/* ---------------------------------- */
+/* Custom cursor                      */
+/* ---------------------------------- */
+.cursor-dot {
+  --cursor-size: 14px;
   position: fixed;
   top: 0;
   left: 0;
-  border-radius: 999px;
-  pointer-events: none;
-  /* above page content and overlays */
-  z-index: 400;
-  opacity: 0;
-  will-change: transform;
-}
-
-.cursor-dot {
-  --cursor-size: 7px;
   width: var(--cursor-size);
   height: var(--cursor-size);
   margin-left: calc(var(--cursor-size) / -2);
   margin-top: calc(var(--cursor-size) / -2);
-  background: rgba(245, 245, 240, 0.88);
-  transition: width 0.22s var(--ease-out-expo), height 0.22s var(--ease-out-expo),
-    margin 0.22s var(--ease-out-expo), background-color 0.22s var(--ease-out-soft);
-}
-
-.cursor-ring {
-  --ring-size: 30px;
-  width: var(--ring-size);
-  height: var(--ring-size);
-  margin-left: calc(var(--ring-size) / -2);
-  margin-top: calc(var(--ring-size) / -2);
-  border: 1px solid rgba(245, 245, 240, 0.28);
-  background: transparent;
-  transition: width 0.28s var(--ease-out-expo), height 0.28s var(--ease-out-expo),
-    margin 0.28s var(--ease-out-expo), border-color 0.25s var(--ease-out-soft),
-    background-color 0.25s var(--ease-out-soft), box-shadow 0.25s var(--ease-out-soft);
+  border-radius: 999px;
+  background: rgba(110, 110, 110, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  /* above page content and overlays */
+  z-index: 400;
+  will-change: transform;
+  transition: width 0.2s var(--ease-out-soft), height 0.2s var(--ease-out-soft),
+    margin 0.2s var(--ease-out-soft), background-color 0.2s var(--ease-out-soft);
 }
 
 .cursor-dot[data-hovering],
 html.hero-object-hover .cursor-dot,
 html.car-hover .cursor-dot {
-  --cursor-size: 5px;
-  background: var(--color-accent);
+  --cursor-size: 22px;
+  background: rgba(110, 110, 110, 0.7);
 }
 
-.cursor-ring[data-hovering],
-html.hero-object-hover .cursor-ring,
-html.car-hover .cursor-ring {
-  --ring-size: 44px;
-  border-color: rgba(232, 163, 61, 0.65);
-  background: rgba(232, 163, 61, 0.08);
-  box-shadow: 0 0 18px -4px rgba(232, 163, 61, 0.35);
-}
-
-.cursor-ring[data-hovering="drag"] {
-  --ring-size: 48px;
-  border-style: dashed;
-  border-color: rgba(232, 163, 61, 0.78);
-  background: rgba(232, 163, 61, 0.1);
-}
-
-.cursor-ring[data-pressed] {
-  --ring-size: 24px;
-  border-color: var(--color-accent);
-  background: rgba(232, 163, 61, 0.16);
-}
-
-.cursor-dot[data-pressed] {
-  --cursor-size: 9px;
-  background: var(--color-accent);
+/* Canvas objects signal hover on the root because they have no DOM element. */
+html.hero-object-hover .cursor-dot,
+html.car-hover .cursor-dot {
+  background: rgba(232, 163, 61, 0.45);
 }
 
 .has-custom-cursor,
