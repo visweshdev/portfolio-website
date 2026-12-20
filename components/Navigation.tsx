@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { navLinks, contact } from "@/data/nav";
 import { scrollToSection, scrollToTop } from "@/lib/lenisInstance";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -18,6 +18,31 @@ export default function Navigation() {
   const open = openOn === pathname;
   const setOpen = useCallback((next: boolean) => setOpenOn(next ? pathname : null), [pathname]);
   const reducedMotion = useReducedMotion();
+  const progressRef = useRef<HTMLSpanElement>(null);
+
+  // Thin telemetry scroll-progress line along the top edge (GPU transform only).
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar) return;
+    let raf = 0;
+    function update() {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar!.style.transform = `scaleX(${ratio})`;
+    }
+    function onScroll() {
+      if (!raf) raf = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -67,6 +92,12 @@ export default function Navigation() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 py-4 md:py-5" style={{ viewTransitionName: "site-header" }}>
+      <span
+        ref={progressRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 right-0 h-[1.5px] origin-left bg-gradient-to-r from-accent/40 via-accent to-accent-soft will-change-transform"
+        style={{ transform: "scaleX(0)" }}
+      />
       {/* phones: fade the page out under the bar so the name and MENU
           button never sit on top of photos or text */}
       <div
@@ -94,7 +125,7 @@ export default function Navigation() {
                 href={`/#${link.section}`}
                 onClick={(e) => handleSectionClick(e, link.section)}
                 data-cursor="link"
-                className="label-mono !text-[11px] text-fg-muted hover:text-fg transition-colors"
+                className="nav-link label-mono !text-[11px] text-fg-muted hover:text-fg transition-colors"
               >
                 {link.label}
               </Link>
@@ -110,7 +141,7 @@ export default function Navigation() {
             rel="noopener noreferrer"
             onClick={() => playSound("pop")}
             data-cursor="link"
-            className="label-mono !text-[11px] text-fg-muted hover:text-accent transition-colors"
+            className="nav-link label-mono !text-[11px] text-fg-muted hover:text-accent transition-colors"
           >
             RESUME ↗
           </a>
@@ -118,7 +149,7 @@ export default function Navigation() {
             href="/#contact"
             onClick={(e) => handleSectionClick(e, "contact")}
             data-cursor="link"
-            className="label-mono !text-[11px] text-fg-muted hover:text-accent transition-colors"
+            className="nav-link label-mono !text-[11px] text-fg-muted hover:text-accent transition-colors"
           >
             CONTACT ↗
           </Link>
@@ -141,7 +172,7 @@ export default function Navigation() {
         <div className="page-pad lg:hidden">
           <div
             id="mobile-nav"
-            className="mt-3 flex flex-col gap-1 bg-bg-raised/[0.98] border border-fg-faint/30 rounded-2xl p-5"
+            className="mobile-nav-panel mt-3 flex flex-col gap-1 bg-bg-raised/[0.98] border border-fg-faint/30 rounded-2xl p-5"
           >
             {navLinks.map((link) => (
               <Link
