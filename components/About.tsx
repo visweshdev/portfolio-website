@@ -1,4 +1,4 @@
-import { education, skillLabels } from "@/data/skills";
+import { coreSkills, education, skillLabels } from "@/data/skills";
 import SectionLabel from "@/components/SectionLabel";
 import Reveal from "@/components/Reveal";
 import Sticker from "@/components/Sticker";
@@ -29,26 +29,28 @@ export default function About({ showHeading = true }: { showHeading?: boolean })
             <Sticker tone="red" rotate={-1}>SPEED</Sticker>
           </div>
           <p className="mt-6 max-w-lg text-lg md:text-xl text-fg leading-relaxed">
-            Hi, I&apos;m <span className="text-accent">Viswesh Kesarla</span> — a Computer
-            Science student who ends up spending most of my time in the gap
-            between an idea and a system that actually runs.
+            I&apos;m <span className="text-accent">Viswesh Kesarla</span>, a Computer Science
+            undergrad at Woxsen University building backend systems and
+            developer tools for AI agents.
           </p>
           <p className="mt-4 max-w-lg md:text-lg text-fg/80 leading-relaxed">
-            I enjoy building with LLMs, RAG, backend technologies and emerging
-            developer tools. Right now that means retrieval pipelines,
-            evaluation, and getting language models to output things that
-            compile.
+            Previously an AI/ML intern at Wipro, where I built a RAG pipeline
+            over domain PDFs and prototyped agentic workflows. Lately I&apos;ve
+            been shipping open-source tools like Covenant (on PyPI), ReMem, and
+            RelayQueue, focusing on agent guardrails, memory, and reliable
+            backend pipelines.
           </p>
           <p className="mt-4 max-w-lg md:text-lg text-fg/80 leading-relaxed">
-            Outside of code, I&apos;m usually taking photographs or watching a
-            race — the same instinct, really: paying attention to timing,
-            framing, and what happens right at the edge.
+            Away from the keyboard, I shoot street and landscape photography and
+            follow Formula 1.
           </p>
-          <p className="label-mono mt-6 text-fg-muted">CURRENTLY EXPLORING · OPEN TO INTERNSHIPS &amp; COLLABORATIONS</p>
+          <p className="label-mono mt-6 text-fg-muted">
+            HYDERABAD, INDIA · OPEN TO AI / BACKEND INTERNSHIPS &amp; COLLABORATIONS
+          </p>
 
           <div className="mt-8 flex flex-wrap gap-2 max-w-md">
             {skillLabels.map((label, i) => (
-              <Sticker key={label} rotate={(i % 3) - 1} tone={i % 5 === 0 ? "accent" : "outline"}>
+              <Sticker key={label} rotate={(i % 3) - 1} tone={coreSkills.has(label) ? "accent" : "outline"}>
                 {label}
               </Sticker>
             ))}
@@ -85,6 +87,19 @@ export default function About({ showHeading = true }: { showHeading?: boolean })
                 </li>
               ))}
             </ul>
+            {education.honors.length > 0 && (
+              <>
+                <p className="label-mono !text-[9px] mt-6 mb-2 text-fg-subtle">HACKATHONS</p>
+                <ul className="space-y-1.5">
+                  {education.honors.map((item) => (
+                    <li key={item} className="text-sm text-fg-muted flex gap-2">
+                      <span className="text-accent" aria-hidden="true">—</span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </Reveal>
       </div>

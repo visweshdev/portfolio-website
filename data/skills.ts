@@ -1,19 +1,21 @@
-// Loose technology labels used as floating/handwritten stickers around
-// the site rather than a graded skill-badge wall.
+// Technologies actively used across shipped projects and internship work.
 export const skillLabels = [
   "PYTHON",
   "RAG",
-  "LLMs",
+  "MCP",
   "LANGCHAIN",
-  "LANGGRAPH",
-  "PYTORCH",
-  "FASTAPI",
-  "DJANGO",
-  "DOCKER",
+  "GOOGLE ADK",
+  "CHROMADB",
   "FAISS",
-  "HUGGING FACE",
-  "MONGODB",
+  "FASTAPI",
+  "POSTGRESQL",
+  "REDIS",
+  "DOCKER",
+  "GITHUB ACTIONS",
 ];
+
+// Primary pillars highlighted in amber on the About section.
+export const coreSkills = new Set(["PYTHON", "RAG", "MCP", "FASTAPI"]);
 
 export const education = {
   school: "Woxsen University",
@@ -27,4 +29,5 @@ export const education = {
     "Computer Networks",
     "AI/ML Foundations",
   ],
+  honors: ["Finalist, Udgham 24-Hour Hackathon (2024, 2025)"],
 };
