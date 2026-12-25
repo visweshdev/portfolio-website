@@ -96,7 +96,7 @@ export const projects: Project[] = [
       "Results are reported honestly, including the settings where it doesn't help.",
     ],
     result:
-      "+10 to +14 points of task success over similarity search in the controlled benchmark (also with real embeddings), with the biggest gains where facts change. With a small real LLM the gain is within noise, and on LongMemEval, where no question repeats, it behaves like plain search — a research prototype, documented as one.",
+      "In real-LLM evaluation against plain similarity search, v0.2 lost (45.8% vs 63.9%). A later source-checked run reached 69.4% vs 62.5%, though the gain remains statistically uncertain — a research prototype, documented honestly including where it loses.",
     handLabel: "remembers what helps",
     links: {
       repo: "https://github.com/visweshdev/ReMem",
@@ -134,38 +134,6 @@ export const projects: Project[] = [
     handLabel: "every attempt has a history",
     links: {
       repo: "https://github.com/visweshdev/RelayQueue",
-    },
-  },
-  {
-    slug: "url-shortener",
-    index: "04",
-    title: "URL Shortener",
-    year: "2026",
-    tagline: "URL → HASH → DATABASE → REDIRECT",
-    stack: ["Python", "Django", "Docker", "Bootstrap", "GitHub Actions"],
-    summary:
-      "A small, properly engineered technical artifact — a URL shortener built with a real CI/CD pipeline, not just a script.",
-    stages: [
-      { label: "URL" },
-      { label: "HASH" },
-      { label: "DATABASE" },
-      { label: "REDIRECT" },
-    ],
-    idea: "Some projects exist to explore an idea. This one exists to practice getting the fundamentals right — a clean Django backend, a containerized environment, and an automated pipeline from commit to deploy-ready build.",
-    system: [
-      "Django handles routing, hashing, and persistence; incoming long URLs are hashed into short keys and stored for lookup.",
-      "Bootstrap keeps the interface simple and out of the way.",
-      "The whole thing runs in Docker for a consistent environment from laptop to server.",
-    ],
-    process: [
-      "GitHub Actions runs the CI pipeline on every push — build, test, and containerize automatically.",
-    ],
-    result:
-      "A compact, well-structured full-stack artifact: URL in, short hash out, reliable redirect back — with the CI/CD discipline of a much larger system.",
-    handLabel: "shrink & redirect",
-    featured: false,
-    links: {
-      repo: "https://github.com/visweshdev/url-shortener",
     },
   },
 ];

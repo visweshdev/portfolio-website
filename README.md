@@ -34,7 +34,7 @@
 - **Persistent `LAP` Clock** — Times how long you have been on the site from initial arrival, surviving client-side route transitions.
 
 ### Digital Scrapbook & Tactile UI
-- **Draggable Project Collages** — The Covenant, ReMem, RelayQueue, and URL Shortener scrapbooks consist of individually draggable pieces built on pointer events (no snap-back). On touch devices they remain fixed so swiping scrolls smoothly and taps open the project.
+- **Draggable Project Collages** — The Covenant, ReMem, and RelayQueue scrapbooks consist of individually draggable pieces built on pointer events (no snap-back). On touch devices they remain fixed so swiping scrolls smoothly and taps open the project.
 - **3D Photography Wall & Lightbox** — Prints hang on a curved CSS 3D wall with drag inertia on both the homepage and `/photography` (replacing the photo grid before first paint where supported). Click any photograph to open a full-screen lightbox.
 - **Tactile Hover & Custom Cursor** — Project and game cards tilt toward the cursor with a moving highlight; collages ripple and colour-split proportional to cursor speed; magnetic CTAs pull subtly toward the pointer. A soft custom cursor grows over interactive `[data-cursor]` targets.
 - **View Transitions & Section Nav** — Top navigation scrolls smoothly to homepage sections in place (and returns to them from inner routes), while route changes wipe cleanly via React's `<ViewTransition>`. Full reloads always reset cleanly to the hero.
