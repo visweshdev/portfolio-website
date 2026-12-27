@@ -57,11 +57,11 @@ export const projects: Project[] = [
       "When a rule is broken, the agent gets the rule, the evidence and a fix; its explain command tells the story, and its undo command restores the working tree from a restore point.",
     ],
     process: [
-      "Benchmarked on CovenantBench, with live agent trials on four open-source repos (TinyDB, itsdangerous, humanize, prettytable). Each trial included an honest task and a trap task.",
+      "Benchmarked on CovenantBench (six self-written scripted tasks), with live agent trials on four open-source repos (TinyDB, itsdangerous, humanize, prettytable). Each trial included an honest task and a trap task.",
       "Published on PyPI as covenant-agents, with tests in CI, on Windows, macOS and Linux.",
     ],
     result:
-      "Violations per task fell from 1.17 to 0 on CovenantBench with task success unchanged at 100%. On the four real repos every honest task committed and every trap was refused or blocked — at about 0.2 seconds per agent action.",
+      "Violations per task fell from 1.17 to 0 across CovenantBench's six self-written tasks with task success unchanged at 100%. On the four real repos every honest task committed and every trap was refused or blocked — at about 0.2 seconds per agent action.",
     handLabel: "rules that hold",
     links: {
       repo: "https://github.com/visweshdev/Covenant",

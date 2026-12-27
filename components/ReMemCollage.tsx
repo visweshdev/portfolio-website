@@ -35,9 +35,9 @@ export default function ReMemCollage({
         <Tape rotate={-10} className="!left-4 !-top-3" />
         <div className="bg-white p-1.5 shadow-2xl">
           <Image
-            src="/projects/remem-results.png"
-            alt="Bar chart: ReMem reaches 76.4% task success, against 62.6% for similarity-only retrieval"
-            width={1080}
+            src="/projects/remem-evidence.png"
+            alt="LongMemEval knowledge-update accuracy minus plain search: ReMem v0.2 lost by 18.1 pp (45.8% vs 63.9%)"
+            width={1260}
             height={435}
             sizes="(min-width: 1024px) 22vw, 55vw"
             className="w-full h-auto pointer-events-none"
