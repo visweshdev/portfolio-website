@@ -26,7 +26,7 @@ export default function Contact() {
       await navigator.clipboard.writeText(contact.email);
     } catch {
       // Clipboard blocked (insecure context, permissions, unfocused
-      // document) — select the address instead so Ctrl/⌘+C copies it.
+      // document) - select the address instead so Ctrl/⌘+C copies it.
       const el = emailRef.current;
       const selection = window.getSelection();
       if (el && selection) {

@@ -8,11 +8,11 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 /**
  * A simple, solid cursor dot that follows the pointer. It quietly grows
  * over anything tagged `data-cursor` (links, draggable pieces, etc.) as
- * the one interactivity cue — no ring, no text label.
+ * the one interactivity cue - no ring, no text label.
  *
  * Disabled on touch devices (no pointer to follow). Under
- * prefers-reduced-motion it still renders — hiding it entirely would
- * make it look broken rather than accessible — but skips the eased
+ * prefers-reduced-motion it still renders - hiding it entirely would
+ * make it look broken rather than accessible - but skips the eased
  * "chasing" lag in favor of snapping straight to the pointer, so there's
  * no added motion effect layered on top of the system cursor's own
  * movement.

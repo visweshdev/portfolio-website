@@ -11,7 +11,7 @@ const SECTORS = [
 
 /**
  * The site's recurring motif: a thin line that draws itself as you
- * scroll past it — read as a racetrack line, a timeline, and a signal
+ * scroll past it - read as a racetrack line, a timeline, and a signal
  * path all at once. A glowing leading telemetry dot rides the tip and
  * illuminates sector markers (S1–S3) as the line crosses them.
  */
@@ -101,7 +101,7 @@ export default function SignatureLine({ className = "" }: { className?: string }
         />
         <circle ref={haloRef} cx="0" cy="30" r="8" fill="var(--color-accent)" opacity="0" />
         <circle ref={dotRef} cx="0" cy="30" r="3" fill="var(--color-accent-soft)" opacity="0" />
-        {/* sector markers — illuminate as the racing line crosses them */}
+        {/* sector markers - illuminate as the racing line crosses them */}
         {SECTORS.map((s, i) => (
           <g
             key={s.label}

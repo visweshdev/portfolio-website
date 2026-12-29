@@ -44,7 +44,7 @@ export default function Experience({ showHeading = true }: { showHeading?: boole
           </div>
         </Reveal>
 
-        {/* lab-note pipeline card — a small pinned note on a dark board,
+        {/* lab-note pipeline card - a small pinned note on a dark board,
             not a full cream panel */}
         <Reveal delay={0.1}>
           <div className="relative border border-fg-faint/30 rounded-2xl p-6 md:p-8 bg-bg">

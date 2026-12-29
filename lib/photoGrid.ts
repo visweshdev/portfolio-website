@@ -1,4 +1,4 @@
-// Asymmetric editorial spans — one clear feature frame, the rest
+// Asymmetric editorial spans - one clear feature frame, the rest
 // supporting it at different weights. On phones most prints go full width;
 // the two portrait shots sit side by side.
 // Shared by the homepage gallery and the /photography page.
@@ -10,7 +10,7 @@ const SPANS = [
   "col-span-12 sm:col-span-4",
 ];
 
-// How wide each of the above spans actually renders — kept in step so
+// How wide each of the above spans actually renders - kept in step so
 // next/image fetches a resolution that matches the real display size
 // instead of guessing one flat value for every photo.
 const SIZES = [

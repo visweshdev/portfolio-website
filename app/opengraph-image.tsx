@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // The social-preview card for every page (link shares on LinkedIn,
-// X, Slack, etc.) — generated in the site's own palette, like icon.tsx.
+// X, Slack, etc.) - generated in the site's own palette, like icon.tsx.
 export const alt = "Viswesh Kesarla — build. learn. capture.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";

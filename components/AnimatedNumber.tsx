@@ -7,11 +7,11 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 /**
  * Counts up from 0 to `value` (e.g. "1,000+", "25+") once scrolled into
  * view. Renders the final value directly for the first paint (SSR-safe,
- * no hydration mismatch) — the count-up is a purely client-side,
+ * no hydration mismatch) - the count-up is a purely client-side,
  * post-mount embellishment layered on top via direct DOM mutation.
  *
  * Never touches textContent until the moment it's actually about to
- * animate, and always restores the real `value` on cleanup — otherwise
+ * animate, and always restores the real `value` on cleanup - otherwise
  * an effect re-run (e.g. `reducedMotion` settling from its SSR-safe
  * default to its real value right after mount) can tear the animation
  * down mid-flight and leave the number stuck at 0.

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Home-screen icon (iOS etc.) — same mark as app/icon.svg, drawn larger.
+// Home-screen icon (iOS etc.) - same mark as app/icon.svg, drawn larger.
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 

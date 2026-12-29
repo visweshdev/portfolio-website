@@ -10,12 +10,12 @@ import { playSound } from "@/lib/sound";
 /**
  * Renders a photograph inside a paper/polaroid frame. Clicking a real
  * photo opens it full-screen in a lightbox. While `src` is null this
- * renders an explicit, clearly-labeled placeholder — never a stand-in
- * stock photo — so it's obvious which slots still need a real image
+ * renders an explicit, clearly-labeled placeholder - never a stand-in
+ * stock photo - so it's obvious which slots still need a real image
  * dropped into /public/photography/.
  *
  * `sizes` should reflect how wide THIS particular photo actually
- * renders in its grid position — the asymmetric layout means the
+ * renders in its grid position - the asymmetric layout means the
  * "feature" photo is much wider than the small supporting ones, and a
  * single flat `sizes` value would tell the browser to fetch a
  * too-small (blurry) image for the big one. Callers pass the accurate

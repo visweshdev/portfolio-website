@@ -1,7 +1,7 @@
 /**
  * Backs a canvas with a fixed logical resolution while rendering crisply
  * at the device pixel ratio (capped, so retina screens don't tank
- * performance). CSS sizing is left to the parent — this only sets the
+ * performance). CSS sizing is left to the parent - this only sets the
  * backing store and returns a context pre-scaled to logical units.
  */
 export function setupCanvas(canvas: HTMLCanvasElement, logicalW: number, logicalH: number) {

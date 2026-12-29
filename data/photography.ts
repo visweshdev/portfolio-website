@@ -7,13 +7,13 @@ import lakeBoatsWall from "@/public/photography/wall/lake-boats.webp";
 export type Photo = {
   id: string;
   // Path to the real image once supplied. Left null while using the
-  // clearly-marked placeholder renderer — see components/PolaroidImage.tsx.
+  // clearly-marked placeholder renderer - see components/PolaroidImage.tsx.
   src: string | null;
   wallSrc?: string; // optional pre-sized print texture
   caption: string;
   category: "street" | "motorsport" | "study" | "travel";
   year: string;
-  rotation: number; // degrees, small values only — controlled imperfection
+  rotation: number; // degrees, small values only - controlled imperfection
 };
 
 export const CATEGORY_LABEL: Record<Photo["category"], string> = {
@@ -29,7 +29,7 @@ export function photoWallSource(photo: Photo) {
 
 /**
  * Real photographs, served from /public/photography/. Add more the same
- * way: drop the file in that folder and add an entry here — no
+ * way: drop the file in that folder and add an entry here - no
  * component code needs to change.
  */
 export const photography: Photo[] = [

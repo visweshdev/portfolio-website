@@ -48,7 +48,7 @@ export default function FlappyGame() {
     if (canvasRef.current) ctxRef.current = setupCanvas(canvasRef.current, W, H);
   }, []);
 
-  // Reads the game ref rather than doing work inside a setState updater —
+  // Reads the game ref rather than doing work inside a setState updater -
   // React may call updaters twice, which would double the flap sound.
   const flap = useCallback(() => {
     if (s.current.dead) return;
@@ -69,7 +69,7 @@ export default function FlappyGame() {
   }, [flap]);
 
   // Several collisions can register in the same frame (two pipes, or a
-  // pipe plus the floor) — only the first one counts.
+  // pipe plus the floor) - only the first one counts.
   const die = useCallback(() => {
     if (s.current.dead) return;
     s.current.dead = true;

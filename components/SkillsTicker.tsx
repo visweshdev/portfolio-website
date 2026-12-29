@@ -12,7 +12,7 @@ const MAX_BOOST = 900; // extra px per second at full scroll speed
  * idles slowly, speeds up with how fast you scroll, and reverses
  * direction when you scroll back up. Press and drag (or swipe
  * sideways on a trackpad) to scrub through it by hand; let go and it coasts on, then settles back into its drift. Static (and wrapped) under reduced
- * motion. The list is read once by screen readers — the second copy
+ * motion. The list is read once by screen readers - the second copy
  * that makes the loop seamless is aria-hidden.
  */
 export default function SkillsTicker() {

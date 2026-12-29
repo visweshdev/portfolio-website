@@ -32,7 +32,7 @@ export default function PhotographyPage() {
 
       <PhotoWallSection photos={photography} />
 
-      {/* the print grid — replaced by the 3D wall above where that runs (see PhotoWallSection) */}
+      {/* the print grid - replaced by the 3D wall above where that runs (see PhotoWallSection) */}
       <div className="photo-grid mt-16 grid grid-cols-12 gap-6 md:gap-10">
         {photography.map((photo, i) => {
           const { span, sizes } = photoSlot(i);

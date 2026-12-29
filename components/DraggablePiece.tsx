@@ -12,12 +12,12 @@ type Props = {
 };
 
 /**
- * A collage piece you can actually pick up and move — like a real
+ * A collage piece you can actually pick up and move - like a real
  * object on a desk, not a hover trick. Pointer Events cover mouse,
  * touch and pen in one code path. There's no snap-back: whatever you
  * drop stays put, because scrapbooks don't reorganize themselves.
- * Static (non-draggable) on touch screens — where grabbing a piece would
- * hijack the page scroll and block taps on the project link — and under
+ * Static (non-draggable) on touch screens - where grabbing a piece would
+ * hijack the page scroll and block taps on the project link - and under
  * prefers-reduced-motion.
  */
 export default function DraggablePiece({ children, className = "", rotate = 0, style }: Props) {
@@ -50,7 +50,7 @@ export default function DraggablePiece({ children, className = "", rotate = 0, s
   function onPointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if (reducedMotion) return;
     // These pieces often sit inside a clickable card (e.g. a project
-    // link) — picking one up must never trigger that navigation.
+    // link) - picking one up must never trigger that navigation.
     e.stopPropagation();
     drag.current = {
       active: true,
@@ -67,7 +67,7 @@ export default function DraggablePiece({ children, className = "", rotate = 0, s
   }
 
   function onClick(e: React.MouseEvent<HTMLDivElement>) {
-    // When dragging is off (touch / reduced motion) — let the
+    // When dragging is off (touch / reduced motion) - let the
     // click pass through to whatever the piece sits inside (e.g. a
     // project link), so functionality never depends on this motion.
     if (reducedMotion) return;
@@ -78,7 +78,7 @@ export default function DraggablePiece({ children, className = "", rotate = 0, s
   function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!drag.current.active) return;
     // a collage shrunk to fit a small screen (CollageFrame) moves pieces
-    // in its own, larger units — divide so the piece stays under the cursor
+    // in its own, larger units - divide so the piece stays under the cursor
     const scale = Number(ref.current?.closest<HTMLElement>("[data-collage-scale]")?.dataset.collageScale) || 1;
     const vx = e.clientX - drag.current.lastX;
     drag.current.lastX = e.clientX;

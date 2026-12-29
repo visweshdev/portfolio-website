@@ -6,7 +6,7 @@ import { ensureGsap, motionAllowed, ScrollTrigger } from "@/lib/gsapConfig";
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_#";
 
 /**
- * A mono label that "decodes" as it scrolls into view — scrambling
+ * A mono label that "decodes" as it scrolls into view - scrambling
  * through random characters before settling, like a telemetry readout.
  * Screen readers get the real text from a visually hidden copy; the
  * animated one is aria-hidden so its in-between gibberish is never read.

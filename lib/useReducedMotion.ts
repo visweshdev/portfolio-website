@@ -15,7 +15,7 @@ function getSnapshot() {
 }
 
 // The server can't know the visitor's OS/browser preference, so it
-// always renders the "full motion" default — useSyncExternalStore
+// always renders the "full motion" default - useSyncExternalStore
 // reconciles that with the real client value after hydration without
 // a mismatch warning, unlike a useState+useEffect version of this.
 function getServerSnapshot() {

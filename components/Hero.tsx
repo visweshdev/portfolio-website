@@ -53,7 +53,7 @@ function StaticCurve() {
 }
 
 /** A small motorsport-flavored readout: elapsed time since you entered
- *  the site (not since you last landed on this section — it keeps
+ *  the site (not since you last landed on this section - it keeps
  *  running across client-side navigation), formatted like a lap clock.
  *  Quietly reinforces the "speed/precision" identity without leaning
  *  on any team's branding. */
@@ -66,7 +66,7 @@ function SessionClock() {
     observer.observe(clockRef.current);
     return () => observer.disconnect();
   }, []);
-  // Deliberately NOT gated by prefers-reduced-motion — this is a text
+  // Deliberately NOT gated by prefers-reduced-motion - this is a text
   // value ticking in place, not a visual motion effect, so pausing it
   // there would just make the clock look broken for no benefit.
   const elapsed = useElapsedSinceStart(visible);
@@ -154,7 +154,7 @@ export default function Hero() {
       {showReducedFallback && (
         <>
           <StaticCurve />
-          {/* flat identity icons — the 3D scene has its own 3D versions.
+          {/* flat identity icons - the 3D scene has its own 3D versions.
               Positioned to clear the lap clock / scroll cue (top ~12-20%, bottom
               ~88-100%) and the headline's own footprint. */}
           <FloatingObject top="74%" left="9%" rotate={-6} parallax={14} className="text-fg-faint w-10 hidden sm:block">
@@ -177,7 +177,7 @@ export default function Hero() {
         <SessionClock />
       </div>
 
-      {/* headline — bottom padding reserves room for the absolutely
+      {/* headline - bottom padding reserves room for the absolutely
           positioned scroll cue, so on short windows the hero grows
           instead of the headline running into it */}
       <div className="page-pad relative z-10 mt-[8svh] md:mt-[11svh] pb-32">
@@ -210,7 +210,7 @@ export default function Hero() {
         {show3d ? <CarHint touch={!fine} visible={sceneReady} /> : <span />}
         {show3d && (
           <>
-            {/* the 3D scene is mouse/touch only — describe it, and give
+            {/* the 3D scene is mouse/touch only - describe it, and give
                 keyboard users their own way to start the lap */}
             <p className="sr-only">
               Decorative 3D scene: a figure of Viswesh waits beside an F1 car on a racing line, then drives it

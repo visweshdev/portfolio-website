@@ -13,7 +13,7 @@ export const lenisInstance: { current: Lenis | null } = { current: null };
  * it's active) and puts `#id` in the URL, so a refresh or a shared link
  * lands on the same section. The gap left for the fixed header comes
  * from the section's CSS `scroll-margin-top` (globals.css), which both
- * Lenis and scrollIntoView already honour — so no offset is added here.
+ * Lenis and scrollIntoView already honour - so no offset is added here.
  */
 export function scrollToSection(id: string, smooth = true) {
   const el = document.getElementById(id);

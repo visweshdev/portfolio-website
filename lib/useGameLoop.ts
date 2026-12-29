@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 /**
  * requestAnimationFrame loop with a delta-time callback. Automatically
  * skips ticks while the tab is hidden (keeps the arcade "browser
- * optimized" — no wasted work in background tabs) and always cancels
+ * optimized" - no wasted work in background tabs) and always cancels
  * cleanly on unmount or when `running` goes false.
  */
 export function useGameLoop(callback: (dt: number) => void, running: boolean) {

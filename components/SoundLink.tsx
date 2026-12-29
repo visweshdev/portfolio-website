@@ -7,7 +7,7 @@ import { playSound } from "@/lib/sound";
 type Props = ComponentProps<typeof Link> & { sound?: "click" | "pop" };
 
 /**
- * A drop-in `next/link` that also plays a sound on click — lets a
+ * A drop-in `next/link` that also plays a sound on click - lets a
  * Server Component page (like the project detail pages) get sound
  * feedback on a link without converting the whole page to a Client
  * Component just for one handler.

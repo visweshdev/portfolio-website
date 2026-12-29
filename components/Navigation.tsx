@@ -12,7 +12,7 @@ import SoundToggle from "@/components/SoundToggle";
 export default function Navigation() {
   const pathname = usePathname();
   // The menu remembers WHICH route it was opened on, so it's closed
-  // automatically on any route change — including back/forward, which
+  // automatically on any route change - including back/forward, which
   // never goes through a link's onClick.
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
@@ -56,7 +56,7 @@ export default function Navigation() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  // A Link to the current route is otherwise a no-op — this makes the
+  // A Link to the current route is otherwise a no-op - this makes the
   // logo always do what it visually promises: take you home, at the top.
   const handleLogoClick = useCallback(
     (e: React.MouseEvent) => {

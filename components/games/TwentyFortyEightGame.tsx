@@ -117,7 +117,7 @@ export default function TwentyFortyEightGame() {
   }, []);
 
   // The next board is computed up front and side effects (score, sound,
-  // status) run once afterwards — not inside a setState updater, which
+  // status) run once afterwards - not inside a setState updater, which
   // React may call twice and which previously double-counted the score.
   const applyMove = useCallback(
     (mover: (b: Board) => { board: Board; moved: boolean; gained: number }) => {

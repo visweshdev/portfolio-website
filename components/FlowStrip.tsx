@@ -6,14 +6,14 @@ import { ensureGsap, gsap, motionAllowed, ScrollTrigger } from "@/lib/gsapConfig
 type Step = { label: string; note?: string };
 
 /**
- * A left-to-right chain of small mono boxes joined by arrows — the
+ * A left-to-right chain of small mono boxes joined by arrows - the
  * "pipeline" readout used for the Wipro RAG system and each project's
  * stages. Wraps naturally on narrow screens.
  *
  * As you scroll past it, a glowing packet of data hops from box to box
  * and each stage lights up once the packet reaches it. With `pin`, on
  * large screens the whole section holds still while that plays (only
- * if the section fits on screen — never pins something you can't see
+ * if the section fits on screen - never pins something you can't see
  * all of). Static under reduced motion.
  */
 export default function FlowStrip({
@@ -41,7 +41,7 @@ export default function FlowStrip({
     const arrows = Array.from(ol.querySelectorAll<HTMLElement>("[data-arrow]"));
     if (boxes.length === 0) return;
 
-    // centre of a box relative to the list — function-based tween values
+    // centre of a box relative to the list - function-based tween values
     // re-read this on every ScrollTrigger refresh (resize, rewrap)
     const at = (el: HTMLElement, axis: "x" | "y") => {
       const o = ol.getBoundingClientRect();

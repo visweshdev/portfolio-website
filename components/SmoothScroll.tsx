@@ -10,7 +10,7 @@ import { lenisInstance } from "@/lib/lenisInstance";
  * animations stay perfectly in sync with the scroll position.
  *
  * Respects prefers-reduced-motion by skipping Lenis entirely and falling
- * back to native scrolling — content and navigation stay fully usable.
+ * back to native scrolling - content and navigation stay fully usable.
  */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   // Every full load / reload starts at the top, on the hero. The inline
@@ -27,7 +27,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Touch devices keep native, momentum-based scrolling — Lenis is a
+    // Touch devices keep native, momentum-based scrolling - Lenis is a
     // desktop refinement, not a requirement.
     const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 

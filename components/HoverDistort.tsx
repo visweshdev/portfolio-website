@@ -8,7 +8,7 @@ const MAX_SPLIT = 5; // px of red/blue channel separation at full strength
 
 /**
  * Ripples and colour-splits its content while the cursor moves over it,
- * in proportion to how fast the cursor moves — still cursor, still image.
+ * in proportion to how fast the cursor moves - still cursor, still image.
  * Drives the shared `#hover-distort` SVG filter (HoverDistortFilter.tsx),
  * applying it only while there's energy to show, so idle elements pay
  * no filter cost. Inert on touch devices and under reduced motion.

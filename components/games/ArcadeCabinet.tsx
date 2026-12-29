@@ -39,7 +39,7 @@ export default function ArcadeCabinet({ title, children }: { title: string; chil
     const ro = new ResizeObserver(fit);
     ro.observe(cab);
     window.addEventListener("resize", fit);
-    // games load as separate chunks — re-check once they've likely arrived
+    // games load as separate chunks - re-check once they've likely arrived
     const timers = [250, 800, 2000].map((ms) => window.setTimeout(fit, ms));
     return () => {
       timers.forEach((t) => window.clearTimeout(t));

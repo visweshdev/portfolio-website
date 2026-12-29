@@ -16,7 +16,7 @@ const TONE_CLASSES: Record<NonNullable<Props["tone"]>, string> = {
   outline: "border border-fg-faint text-fg-muted bg-bg/85",
 };
 
-/** Small pill/sticker label — a technology tag or short annotation. */
+/** Small pill/sticker label - a technology tag or short annotation. */
 export default function Sticker({
   children,
   rotate = -3,

@@ -5,8 +5,8 @@ import { ensureGsap, gsap, motionAllowed, SplitText } from "@/lib/gsapConfig";
 
 /**
  * A heading whose words rise into place, line by line, as it scrolls
- * into view (GSAP SplitText, masked per line). Text stays real HTML —
- * SplitText labels the heading with its full text for screen readers —
+ * into view (GSAP SplitText, masked per line). Text stays real HTML -
+ * SplitText labels the heading with its full text for screen readers -
  * and re-splits automatically if fonts load late or the width changes.
  * Plays once; plain text under reduced motion.
  */

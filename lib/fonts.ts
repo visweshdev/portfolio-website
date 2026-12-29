@@ -1,6 +1,6 @@
 import { Space_Grotesk, Inter, IBM_Plex_Mono, Caveat } from "next/font/google";
 
-// Display / hero / section headings — bold, geometric, confident.
+// Display / hero / section headings - bold, geometric, confident.
 export const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
@@ -8,7 +8,7 @@ export const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-// Body copy — clean, quiet, readable.
+// Body copy - clean, quiet, readable.
 export const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -24,7 +24,7 @@ export const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-// Handwritten-style annotations — used sparingly, small labels only.
+// Handwritten-style annotations - used sparingly, small labels only.
 export const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],

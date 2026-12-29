@@ -15,7 +15,7 @@ const eslintConfig = defineConfig([
   ]),
   {
     // The arcade games drive canvas rendering from a mutable useRef game
-    // state inside a requestAnimationFrame loop (see lib/useGameLoop.ts) —
+    // state inside a requestAnimationFrame loop (see lib/useGameLoop.ts) -
     // the standard, performant pattern for this, but incompatible with the
     // React Compiler's strict immutability assumptions. These components
     // are plain client-side game loops, not compiler memoization targets.

@@ -13,7 +13,7 @@ function readBest(key: string): number | null {
 }
 
 /**
- * A numeric "best score" persisted to localStorage for this viewer —
+ * A numeric "best score" persisted to localStorage for this viewer -
  * shared by the arcade games that track a high score or fastest time.
  * `higherIsBetter` is false for things like reaction time, where a
  * lower number wins.

@@ -19,7 +19,7 @@ const PARTICLES = 700;
 const PULSE_DURATION = 1.4;
 const PULSE_DISTANCE = 0.3;
 
-/** Small seeded PRNG (mulberry32) — the particle field is the same on every visit, and setup stays pure. */
+/** Small seeded PRNG (mulberry32) - the particle field is the same on every visit, and setup stays pure. */
 function seededRandom(seed: number) {
   let a = seed;
   return () => {
@@ -87,7 +87,7 @@ function TrackLine({
           depthWrite={false}
         />
       </mesh>
-      {/* the wide soft halo covers most of the screen near the camera —
+      {/* the wide soft halo covers most of the screen near the camera -
           on phones that overdraw costs more than it adds */}
       {halo && (
         <mesh geometry={halo}>
@@ -101,7 +101,7 @@ function TrackLine({
   );
 }
 
-/** Points of light streaming down the track like data — or a speed trail. */
+/** Points of light streaming down the track like data - or a speed trail. */
 function Particles({ track, count }: { track: TrackPath; count: number }) {
   const { geometry, seeds } = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -127,7 +127,7 @@ function Particles({ track, count }: { track: TrackPath; count: number }) {
 
   const p = useMemo(() => new THREE.Vector3(), []);
   const s = useMemo(() => new THREE.Vector3(), []);
-  // Soft round dot instead of GL's default hard square — up close a
+  // Soft round dot instead of GL's default hard square - up close a
   // particle reads as a blurred bokeh light rather than a pixel block.
   const sprite = useMemo(() => {
     const c = document.createElement("canvas");
@@ -178,7 +178,7 @@ function Particles({ track, count }: { track: TrackPath; count: number }) {
 }
 
 /**
- * Timing gantries over the track — one per homepage section, placed so
+ * Timing gantries over the track - one per homepage section, placed so
  * the camera drives through each exactly as that section reaches the
  * top of the screen. They brighten as the camera approaches.
  */
@@ -348,7 +348,7 @@ function PrecompileShaders({ onReady }: { onReady: () => void }) {
     if (compiled.current) return;
     compiled.current = true;
     // prepare every shader up front instead of the first time each object
-    // (gantries, finish line) scrolls into view — that mid-scroll stall is
+    // (gantries, finish line) scrolls into view - that mid-scroll stall is
     // very visible on phones
     gl.compile(scene, camera);
     requestAnimationFrame(onReady);
@@ -375,7 +375,7 @@ function Scene({ gates, gateIds, lite, scrollTarget, ready, onReady }: {
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     }
-    // Clicking empty space anywhere on the homepage fires a pulse — but
+    // Clicking empty space anywhere on the homepage fires a pulse - but
     // not when the click was meant for a link, button, photo, collage
     // piece or dialog.
     function onClick(e: MouseEvent) {

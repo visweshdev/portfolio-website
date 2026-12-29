@@ -11,7 +11,7 @@ const ACCENT = "#e8a33d";
 
 export type PointerRef = React.RefObject<{ x: number; y: number }>;
 
-/** Outline-only rendering of a geometry — matches the site's thin line-icon style. */
+/** Outline-only rendering of a geometry - matches the site's thin line-icon style. */
 function Outline({
   geometry,
   color = FG,
@@ -29,10 +29,10 @@ function Outline({
 }
 
 /**
- * Floats gently and turns to look toward the cursor — the "physical
+ * Floats gently and turns to look toward the cursor - the "physical
  * object on a desk" feel of the old flat icons, now with depth.
  */
-// Which floaters the cursor is over right now — drives the cursor dot's
+// Which floaters the cursor is over right now - drives the cursor dot's
 // "interactive" state (html.hero-object-hover in globals.css).
 const hoveredFloaters = new Set<string>();
 function syncCursorHover() {
@@ -40,14 +40,14 @@ function syncCursorHover() {
 }
 
 /**
- * Floats gently and turns to look toward the cursor — the "physical
- * object on a desk" feel of the old flat icons, now with depth — and
+ * Floats gently and turns to look toward the cursor - the "physical
+ * object on a desk" feel of the old flat icons, now with depth - and
  * reacts to the mouse: hovering swells it, lifts it toward you and lights
  * an amber glow behind it; clicking spins it round with a flash and a pop.
  *
  * The 3D layer sits behind the page with pointer events off, so hits are
  * found by casting the cursor's ray into the scene and checking how
- * close it passes to this object (a sphere test — cheap, and forgiving
+ * close it passes to this object (a sphere test - cheap, and forgiving
  * on thin wireframes that would be hard to hit exactly).
  */
 function Floater({
@@ -99,7 +99,7 @@ function Floater({
     }
     function onClick(e: MouseEvent) {
       if (!isUnder(e)) return;
-      state.current.spinVel += 14; // rad/s — about a turn and a half
+      state.current.spinVel += 14; // rad/s - about a turn and a half
       state.current.flash = 1;
       playSound("pop");
     }
@@ -229,7 +229,7 @@ const F1_ASSEMBLY_PARTS: readonly AssemblyPart[] = [
   { offset: [-0.85, 0.78, 0.95], rot: [0.35, 0.2, -0.3], delay: 0.4, duration: 0.8, phase: 1.8 },
   // 7: rear wing pylon right
   { offset: [-0.85, 0.78, -0.95], rot: [-0.35, -0.2, -0.3], delay: 0.42, duration: 0.8, phase: 2.7 },
-  // 8–11: wheels (FL, FR, RL, RR — slide inward onto their hubs)
+  // 8–11: wheels (FL, FR, RL, RR - slide inward onto their hubs)
   { offset: [0.55, 0.48, 1.35], rot: [0.45, 0.35, 0.5], delay: 0.58, duration: 0.85, phase: 0.7 },
   { offset: [0.55, 0.48, -1.35], rot: [-0.45, -0.35, 0.5], delay: 0.62, duration: 0.85, phase: 1.9 },
   { offset: [-0.65, 0.42, 1.48], rot: [0.4, -0.3, -0.5], delay: 0.66, duration: 0.85, phase: 3.5 },
@@ -424,7 +424,7 @@ function NodeModel() {
  * stay clear of the hero's headline (left/centre) and metadata rows
  * (top and bottom edges), whatever the window's aspect ratio.
  */
-/** Three stacked disks — a database / vector store — with a glowing core. */
+/** Three stacked disks - a database / vector store - with a glowing core. */
 function DatabaseModel() {
   const disk = useMemo(() => new THREE.CylinderGeometry(0.55, 0.55, 0.28, 20), []);
   const core = useMemo(() => new THREE.SphereGeometry(0.09, 12, 12), []);
@@ -473,9 +473,9 @@ const ANCHORS = {
 
 /**
  * One 3D object per pillar (photography, code, AI networks, data, AI
- * hardware) — motorsport is the
- * car actually racing down the track (RacingCar.tsx) — standing beside
- * the start of the track — they replace the hero's flat
+ * hardware) - motorsport is the
+ * car actually racing down the track (RacingCar.tsx) - standing beside
+ * the start of the track - they replace the hero's flat
  * floating icons when the 3D scene is running, and slide past as the
  * camera sets off down the track.
  */
@@ -515,7 +515,7 @@ export default function HeroObjects({ track, pointer }: { track: TrackPath; poin
     };
   }, [track, size.width, size.height]);
 
-  // On narrow or tall windows the headline fills the width — there's no
+  // On narrow or tall windows the headline fills the width - there's no
   // free space beside it, so the models would sit on top of the text.
   if (size.width < 900 || size.width / Math.max(size.height, 1) < 1.2) return null;
 

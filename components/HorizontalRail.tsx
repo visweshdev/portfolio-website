@@ -6,7 +6,7 @@ import { ensureGsap, gsap, motionAllowed } from "@/lib/gsapConfig";
 /**
  * Lays its children out side by side and, on large mouse/trackpad
  * screens, pins the row while vertical scrolling slides it sideways.
- * Everywhere else (phones, tablets, reduced motion — or if the row
+ * Everywhere else (phones, tablets, reduced motion - or if the row
  * would be too tall to fit on screen while pinned) it's a normal
  * vertical stack, exactly as server-rendered.
  */
@@ -23,7 +23,7 @@ export default function HorizontalRail({ children }: { children: React.ReactNode
 
     mm.add("(min-width: 1024px) and (pointer: fine)", () => {
       track.classList.add("is-rail");
-      // never pin something taller than the screen — you'd lose part of it
+      // never pin something taller than the screen - you'd lose part of it
       if (wrap.offsetHeight > window.innerHeight * 0.96) {
         track.classList.remove("is-rail");
         return;

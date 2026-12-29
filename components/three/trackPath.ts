@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-/** Samples in the precomputed lookup table — per-frame work reads these instead of re-evaluating the spline. */
+/** Samples in the precomputed lookup table - per-frame work reads these instead of re-evaluating the spline. */
 export const SAMPLES = 2048;
 /** The camera stops short of the end, so there is always track ahead of it. */
 export const CAM_END = 0.9;

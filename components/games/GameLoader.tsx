@@ -8,7 +8,7 @@ const LOADING = (
   </div>
 );
 
-// Each game is its own chunk — only the one the visitor opens is ever
+// Each game is its own chunk - only the one the visitor opens is ever
 // downloaded, so the Playground page itself stays light.
 const GAME_COMPONENTS: Record<string, ReturnType<typeof dynamic>> = {
   "2048": dynamic(() => import("@/components/games/TwentyFortyEightGame"), { ssr: false, loading: () => LOADING }),

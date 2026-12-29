@@ -1,7 +1,7 @@
 export default function Footer() {
   return (
     <footer className="relative pb-8 bg-bg" aria-label="Footer">
-      {/* the chequered finish line — drifts slowly sideways (static under reduced motion) */}
+      {/* the chequered finish line - drifts slowly sideways (static under reduced motion) */}
       <div className="finish-line" aria-hidden="true" />
       <div className="page-pad pt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">

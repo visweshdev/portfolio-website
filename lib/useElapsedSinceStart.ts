@@ -12,7 +12,7 @@ function getServerSnapshot() {
  * entered the site), ticking every 250ms while `active`.
  *
  * useSyncExternalStore requires getSnapshot to return a CACHED,
- * stable value — it's called defensively on every render to check for
+ * stable value - it's called defensively on every render to check for
  * tearing, so if it computed a fresh `performance.now()` each time
  * (always different), React would see "the store changed" on every
  * single render and spin forever. The snapshot is only updated inside

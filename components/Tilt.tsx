@@ -6,7 +6,7 @@ import { useRichMotion } from "@/lib/useRichMotion";
 
 /**
  * Tilts its content in 3D toward the cursor, with a soft highlight that
- * follows the pointer — a physical "card in your hand" feel. Pauses
+ * follows the pointer - a physical "card in your hand" feel. Pauses
  * while a button is held (so dragging a collage piece inside doesn't
  * fight it) and is a plain wrapper on touch devices or reduced motion.
  *

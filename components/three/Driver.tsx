@@ -76,7 +76,7 @@ function hairGeometry() {
  * A stylised figure of Viswesh, about 1 unit tall with the feet at y = 0,
  * facing +z. Legs and arms are pivot groups (hip / shoulder) so a walk
  * cycle can swing them. `seated` drops the legs and puts the hands
- * forward on the wheel — the version that rides in the car.
+ * forward on the wheel - the version that rides in the car.
  */
 export function ManModel({ rig, seated = false }: { rig?: ManRig; seated?: boolean }) {
   const g = useMemo(

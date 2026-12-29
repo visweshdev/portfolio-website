@@ -1,6 +1,6 @@
 <div align="center">
 
-# Viswesh Kesarla — Portfolio
+# Viswesh Kesarla - Portfolio
 
 **An editorial dark-grid digital scrapbook with interactive 3D motorsport visuals, draggable project collages, synthesized Web Audio, and a 6-game in-browser arcade.**
 
@@ -20,24 +20,24 @@
 
 ---
 
-> Static at build time — no CMS, no database, no backend. Every project, photograph, experience entry, and game catalog item lives in typed files under `data/`.
+> Static at build time - no CMS, no database, no backend. Every project, photograph, experience entry, and game catalog item lives in typed files under `data/`.
 
 ## Features
 
 ### 3D Motorsport Experience
-- **Interactive 3D Racing Line** — A glowing Three.js track runs behind the homepage while the camera drives down it on scroll, swaying toward the cursor as streaming particles and timing gantries mark each section. Clicking empty space fires a light pulse down the line.
-- **Wireframe F1 Car & Low-Poly Driver** — A wireframe F1 car idles at the start beside a low-poly Viswesh figure (white tee, grey jeans, white sneakers):
-  - Greets visitors on arrival, tracks the cursor with his head, and talks via speech bubbles on hover (or press-and-hold on touch) — automatically skipping bubbles that would cover page content.
-  - Click him (or scroll past) and he jogs over, climbs into the cockpit, and drives ahead of the camera — tyres rolling with speed, front wheels steering into bends, drifting tail-out, and pulling past a chequered finish line at the footer where he steps out to wave (`"let's talk ↓"`).
+- **Interactive 3D Racing Line**: A glowing Three.js track runs behind the homepage while the camera drives down it on scroll, swaying toward the cursor as streaming particles and timing gantries mark each section. Clicking empty space fires a light pulse down the line.
+- **Wireframe F1 Car & Low-Poly Driver**: A wireframe F1 car idles at the start beside a low-poly Viswesh figure (white tee, grey jeans, white sneakers):
+  - Greets visitors on arrival, tracks the cursor with his head, and talks via speech bubbles on hover (or press-and-hold on touch) - automatically skipping bubbles that would cover page content.
+  - Click him (or scroll past) and he jogs over, climbs into the cockpit, and drives ahead of the camera - tyres rolling with speed, front wheels steering into bends, drifting tail-out, and pulling past a chequered finish line at the footer where he steps out to wave (`"let's talk ↓"`).
   - **Easter eggs:** double-click the driver for a spin; click the moving car five times quickly for a donut; keyboard users get a focus-visible *"Send the driver to the car"* button.
-- **Floating Hero Wireframes** — Wireframe models of a camera, `</>`, a network node, a database stack, and a chip hover near the start, tracking the cursor, swelling on hover, and spinning with a flash on click.
-- **Persistent `LAP` Clock** — Times how long you have been on the site from initial arrival, surviving client-side route transitions.
+- **Floating Hero Wireframes**: Wireframe models of a camera, `</>`, a network node, a database stack, and a chip hover near the start, tracking the cursor, swelling on hover, and spinning with a flash on click.
+- **Persistent `LAP` Clock**: Times how long you have been on the site from initial arrival, surviving client-side route transitions.
 
 ### Digital Scrapbook & Tactile UI
-- **Draggable Project Collages** — The Covenant, ReMem, and RelayQueue scrapbooks consist of individually draggable pieces built on pointer events (no snap-back). On touch devices they remain fixed so swiping scrolls smoothly and taps open the project.
-- **3D Photography Wall & Lightbox** — Prints hang on a curved CSS 3D wall with drag inertia on both the homepage and `/photography` (replacing the photo grid before first paint where supported). Click any photograph to open a full-screen lightbox.
-- **Tactile Hover & Custom Cursor** — Project and game cards tilt toward the cursor with a moving highlight; collages ripple and colour-split proportional to cursor speed; magnetic CTAs pull subtly toward the pointer. A soft custom cursor grows over interactive `[data-cursor]` targets.
-- **View Transitions & Section Nav** — Top navigation scrolls smoothly to homepage sections in place (and returns to them from inner routes), while route changes wipe cleanly via React's `<ViewTransition>`. Full reloads always reset cleanly to the hero.
+- **Draggable Project Collages**: The Covenant, ReMem, and RelayQueue scrapbooks consist of individually draggable pieces built on pointer events (no snap-back). On touch devices they remain fixed so swiping scrolls smoothly and taps open the project.
+- **3D Photography Wall & Lightbox**: Prints hang on a curved CSS 3D wall with drag inertia on both the homepage and `/photography` (replacing the photo grid before first paint where supported). Click any photograph to open a full-screen lightbox.
+- **Tactile Hover & Custom Cursor**: Project and game cards tilt toward the cursor with a moving highlight; collages ripple and colour-split proportional to cursor speed; magnetic CTAs pull subtly toward the pointer. A soft custom cursor grows over interactive `[data-cursor]` targets.
+- **View Transitions & Section Nav**: Top navigation scrolls smoothly to homepage sections in place (and returns to them from inner routes), while route changes wipe cleanly via React's `<ViewTransition>`. Full reloads always reset cleanly to the hero.
 
 ### Scroll-Driven Motion
 - Pinned horizontal project rail (`HorizontalRail`), stage-by-stage animated project pipelines (`FlowStrip`), looping RAG pipeline glow for the Wipro experience card, word-by-word headline reveals (`SplitHeading`), telemetry-style decoding labels (`ScrambleLabel`), scroll-accelerated draggable skills ticker (`SkillsTicker`), count-up metrics (`AnimatedNumber`), and a chequered finish-line footer.
@@ -55,8 +55,8 @@ Every game lives in a CSS 3D arcade cabinet (marquee, side panels, bezel, and co
 | **Reaction Time** | How fast are you, really? | Click / Tap |
 
 ### Synthesized Web Audio
-- Zero audio files — retro sound effects (`click`, `pop`, `success`, `fail`, `score`, `whoosh`) and the car's pull-away engine note are synthesized on the fly via Web Audio oscillators (`lib/sound.ts`).
-- **Off by default** — opt-in from the navbar toggle and persisted per visitor in `localStorage`.
+- Zero audio files - retro sound effects (`click`, `pop`, `success`, `fail`, `score`, `whoosh`) and the car's pull-away engine note are synthesized on the fly via Web Audio oscillators (`lib/sound.ts`).
+- **Off by default**: opt-in from the navbar toggle and persisted per visitor in `localStorage`.
 
 > [!NOTE]
 > **Progressive enhancement:** The 3D racing line also runs on phones and tablets in a lighter mode (1× pixel ratio, tap driver or scroll to drive). Heavy cursor-driven effects (3D photo wall, card tilt, hover distortion, pinned rail, hero wireframes) are gated on fine pointers without `prefers-reduced-motion` (`lib/useRichMotion.ts`). Under `prefers-reduced-motion` (including when Windows' *Animation effects* setting is turned off), no 3D runs and `three` is never downloaded.
@@ -70,14 +70,14 @@ Every game lives in a CSS 3D arcade cabinet (marquee, side panels, bezel, and co
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/docs) | CSS-first `@theme inline` tokens in `app/globals.css` (no config JS) |
 | **Motion** | [GSAP](https://gsap.com/docs/v3/) + [Lenis](https://github.com/darkroomengineering/lenis) | ScrollTrigger timelines synced with smooth scrolling |
 | **3D Graphics** | [Three.js](https://threejs.org/docs/) + [@react-three/fiber](https://r3f.docs.pmnd.rs/) | Lazy-loaded track scene, F1 car, driver, and hero wireframes |
-| **Audio** | Web Audio API | Synthesized oscillators on the fly in `lib/sound.ts` — zero audio assets |
+| **Audio** | Web Audio API | Synthesized oscillators on the fly in `lib/sound.ts` - zero audio assets |
 | **Typography** | [`next/font/google`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) | Space Grotesk, Inter, IBM Plex Mono, Caveat |
 
 ### Routes
 
 | Route | Purpose |
 |---|---|
-| `/` | Homepage — 3D track, hero, selected projects rail, experience, photography wall, arcade teaser, about & contact |
+| `/` | Homepage - 3D track, hero, selected projects rail, experience, photography wall, arcade teaser, about & contact |
 | `/projects` | Full project index |
 | `/projects/[slug]` | Project detail pages with interactive collages & pipeline strips (statically generated) |
 | `/work` | Full work-experience view |
@@ -162,7 +162,7 @@ Visit [http://localhost:3000](http://localhost:3000) (or `http://127.0.0.1:3000`
 
 ## Editing Content
 
-Everything rendered on the site is data-driven — content updates rarely require touching component code.
+Everything rendered on the site is data-driven - content updates rarely require touching component code.
 
 | Content | Source File(s) | Notes |
 |---|---|---|
@@ -185,7 +185,7 @@ All design tokens live in `app/globals.css` as CSS custom properties mapped into
 |---|---|---|
 | `--color-bg` / `--color-bg-raised` | `#080807` / `#0f0f0e` | Canvas & elevated surfaces |
 | `--color-fg` / `--color-fg-muted` | `#f5f5f0` / `#a6a49c` | Primary & secondary copy |
-| `--color-fg-subtle` | `#85827a` | Quietest text color — preserves WCAG AA (≥ 4.5:1) |
+| `--color-fg-subtle` | `#85827a` | Quietest text color - preserves WCAG AA (≥ 4.5:1) |
 | `--color-fg-faint` | `#58564f` | Lines, hairlines, and borders only |
 | `--color-accent` / `--color-accent-soft` | `#e8a33d` / `#f0c07a` | Primary warm amber highlight & selection |
 | `--color-accent-red` | `#d1483f` | Motorsport red accent |
@@ -201,24 +201,24 @@ All design tokens live in `app/globals.css` as CSS custom properties mapped into
 | **Handwritten** | Caveat | Scrapbook sticky-note annotations (`.label-hand`) |
 
 ### Grid, Motion & Sound
-- **Master Grid** — `.page-pad` (`max-width: 1400px`) aligns every section edge-to-edge across viewports; `<GridBackground />` renders the `72px` technical grid overlay.
-- **Motion** — `<Reveal>` standardizes scroll-in fade + lift via GSAP ScrollTrigger, using `--ease-out-expo` and `--ease-out-soft`. Every animation respects `prefers-reduced-motion`.
-- **Sound** — Always opt-in (off by default); persisted in `localStorage`.
+- **Master Grid**: `.page-pad` (`max-width: 1400px`) aligns every section edge-to-edge across viewports; `<GridBackground />` renders the `72px` technical grid overlay.
+- **Motion**: `<Reveal>` standardizes scroll-in fade + lift via GSAP ScrollTrigger, using `--ease-out-expo` and `--ease-out-soft`. Every animation respects `prefers-reduced-motion`.
+- **Sound**: Always opt-in (off by default); persisted in `localStorage`.
 
 ## Performance & Accessibility
 
 ### Performance
-- **Strict code splitting** — The Three.js scene and all 6 arcade games load lazily via `next/dynamic` (`ssr: false`) as isolated chunks; unused pages never download them.
-- **Zero-stall 3D startup** — Under `prefers-reduced-motion`, `three` is never fetched. Otherwise it loads on idle after hydration and pre-compiles shaders on its first frame.
-- **Lean rendering** — Track glow uses layered additive tubes rather than a post-processing pass; backdrop blur is avoided over the 3D background; the render loop pauses via `IntersectionObserver` when scrolled away or when the tab is hidden; touch devices run at 1× pixel ratio with reduced particles.
-- **Optimized photography** — The 3D photo wall renders HTML/CSS with progressively loaded, pre-sized WebP prints and pauses when offscreen or while the lightbox is open. Full gallery photos use `next/image` with per-slot `sizes` and explicit `qualities: [75, 90, 95]` in `next.config.ts`.
-- **Clean headers** — `poweredByHeader` is disabled in `next.config.ts`.
+- **Strict code splitting**: The Three.js scene and all 6 arcade games load lazily via `next/dynamic` (`ssr: false`) as isolated chunks; unused pages never download them.
+- **Zero-stall 3D startup**: Under `prefers-reduced-motion`, `three` is never fetched. Otherwise it loads on idle after hydration and pre-compiles shaders on its first frame.
+- **Lean rendering**: Track glow uses layered additive tubes rather than a post-processing pass; backdrop blur is avoided over the 3D background; the render loop pauses via `IntersectionObserver` when scrolled away or when the tab is hidden; touch devices run at 1× pixel ratio with reduced particles.
+- **Optimized photography**: The 3D photo wall renders HTML/CSS with progressively loaded, pre-sized WebP prints and pauses when offscreen or while the lightbox is open. Full gallery photos use `next/image` with per-slot `sizes` and explicit `qualities: [75, 90, 95]` in `next.config.ts`.
+- **Clean headers**: `poweredByHeader` is disabled in `next.config.ts`.
 
 ### Accessibility
-- **Reduced motion** — Cursor smoothing, parallax, dragging, magnetic CTAs, count-up numbers, 3D scenes, and page-wipe transitions all detect `prefers-reduced-motion` and fall back to static, fully functional equivalents.
-- **Pointer-aware controls** — Custom cursor and drag interactions are gated on `pointer: fine`; touch screens use native scrolling and on-screen arcade controls (`TouchDpad`).
-- **Accessible dialogs & live status** — The arcade modal and photo lightbox lock scroll (including Lenis), trap focus, close on `Escape`, and restore focus to the trigger; game states announce via `aria-live`.
-- **Contrast & keyboard semantics** — Semantic landmarks, `aria-label`s on icon-only controls, visible `:focus-visible` states, WCAG AA text contrast (`fg-subtle` ≥ 4.5:1), and strictly opt-in audio.
+- **Reduced motion**: Cursor smoothing, parallax, dragging, magnetic CTAs, count-up numbers, 3D scenes, and page-wipe transitions all detect `prefers-reduced-motion` and fall back to static, fully functional equivalents.
+- **Pointer-aware controls**: Custom cursor and drag interactions are gated on `pointer: fine`; touch screens use native scrolling and on-screen arcade controls (`TouchDpad`).
+- **Accessible dialogs & live status**: The arcade modal and photo lightbox lock scroll (including Lenis), trap focus, close on `Escape`, and restore focus to the trigger; game states announce via `aria-live`.
+- **Contrast & keyboard semantics**: Semantic landmarks, `aria-label`s on icon-only controls, visible `:focus-visible` states, WCAG AA text contrast (`fg-subtle` ≥ 4.5:1), and strictly opt-in audio.
 
 ## Deployment
 

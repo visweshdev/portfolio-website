@@ -6,7 +6,7 @@
   --color-bg-raised: #0f0f0e;
   --color-fg: #f5f5f0;
   --color-fg-muted: #a6a49c;
-  /* fg-faint is for lines, borders and decoration only — it's ~2.6:1 on
+  /* fg-faint is for lines, borders and decoration only - it's ~2.6:1 on
      the background. fg-subtle is the quietest color allowed for TEXT
      (≥4.5:1 on both bg and bg-raised, WCAG AA). */
   --color-fg-faint: #58564f;
@@ -304,8 +304,8 @@ button:focus-visible,
 /* ---------------------------------- */
 /* Same conditions as lib/useRichMotion.ts (JS running, mouse/trackpad,
    no reduced motion), decided before first paint so neither version
-   flashes in and then disappears. Without JS — or if the motion code
-   fails and layout.tsx's script drops `js` — the grid shows. */
+   flashes in and then disappears. Without JS - or if the motion code
+   fails and layout.tsx's script drops `js` - the grid shows. */
 .photo-wall {
   display: none;
 }

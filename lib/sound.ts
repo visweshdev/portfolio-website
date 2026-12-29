@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * A tiny synthesized sound engine — no audio files, just oscillators.
+ * A tiny synthesized sound engine - no audio files, just oscillators.
  * Fits the retro-arcade aesthetic of the Playground games, keeps the
  * bundle at zero extra bytes of audio assets, and sidesteps any
  * copyright question around sourcing sound effects.
@@ -10,7 +10,7 @@
  * persisted to localStorage once a visitor turns it on. The
  * AudioContext itself is created lazily on first use, which also
  * satisfies browsers' autoplay policies (it's always triggered by a
- * real user gesture — a click, a game action).
+ * real user gesture - a click, a game action).
  */
 
 type SoundName = "click" | "pop" | "success" | "fail" | "score" | "whoosh" | "engine";

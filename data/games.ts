@@ -6,7 +6,7 @@ export type GameMeta = {
   accent: "accent" | "red";
 };
 
-// A small in-browser arcade — familiar 2010s casual-game mechanics,
+// A small in-browser arcade - familiar 2010s casual-game mechanics,
 // rebuilt from scratch (no original assets/branding), optimized for
 // canvas/DOM rendering and lazy-loaded one at a time.
 export const games: GameMeta[] = [

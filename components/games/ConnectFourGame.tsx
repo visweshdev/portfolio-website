@@ -79,7 +79,7 @@ export default function ConnectFourGame() {
   }, []);
 
   // Builds the next board from the current one and then runs sounds and
-  // turn changes once — not inside a setState updater, which React may
+  // turn changes once - not inside a setState updater, which React may
   // call twice.
   const drop = useCallback(
     (col: number, player: Cell) => {

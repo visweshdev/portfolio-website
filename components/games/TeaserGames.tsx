@@ -7,7 +7,7 @@ import Tilt from "@/components/Tilt";
 import ArcadeModal from "@/components/games/ArcadeModal";
 import { playSound } from "@/lib/sound";
 
-/** The homepage's three game cards — clicking one opens that game right here, in the arcade cabinet. */
+/** The homepage's three game cards - clicking one opens that game right here, in the arcade cabinet. */
 export default function TeaserGames() {
   const [activeGame, setActiveGame] = useState<string | null>(null);
 

@@ -10,7 +10,7 @@ export const navLinks = [
   { section: "about", label: "ABOUT" },
 ];
 
-/** The site's standalone pages — used for the sitemap. */
+/** The site's standalone pages - used for the sitemap. */
 export const pages = ["/projects", "/work", "/photography", "/playground", "/about"];
 
 export const contact = {

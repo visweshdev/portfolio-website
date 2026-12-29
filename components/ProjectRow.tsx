@@ -13,7 +13,7 @@ export default function ProjectRow({ project, reversed = false }: { project: Pro
   const Collage = COLLAGES[project.slug];
   const href = `/projects/${project.slug}`;
 
-  // Not one big <Link> any more — the repo/demo buttons are links of
+  // Not one big <Link> any more - the repo/demo buttons are links of
   // their own, and anchors can't nest. The collage and the title both
   // lead to the detail page; `group` keeps the hover state shared.
   return (
@@ -35,7 +35,7 @@ export default function ProjectRow({ project, reversed = false }: { project: Pro
                     <Collage />
                   </CollageFrame>
                 ) : (
-                  // no scrapbook visual yet — show the project's pipeline instead
+                  // no scrapbook visual yet - show the project's pipeline instead
                   <div className="aspect-[6/5] w-full flex flex-col justify-center gap-6">
                     <p className="label-mono text-accent">PIPELINE</p>
                     <FlowStrip steps={project.stages} />

@@ -20,7 +20,7 @@ type Props = {
 
 /**
  * A sparse, independently-drifting decorative object. Combines a slow
- * idle float with a subtle cursor-parallax nudge — the "physical object
+ * idle float with a subtle cursor-parallax nudge - the "physical object
  * on a desk" feel called for by the brief. Fully inert under
  * prefers-reduced-motion.
  */

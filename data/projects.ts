@@ -23,7 +23,7 @@ export type Project = {
   // false keeps a project off the homepage's Selected Projects; it still
   // shows on /projects (VIEW ALL PROJECTS). Omit to feature it.
   featured?: false;
-  // Public source / live deployment. Either can be left out — only the
+  // Public source / live deployment. Either can be left out - only the
   // links that exist are rendered.
   links?: {
     repo?: string;

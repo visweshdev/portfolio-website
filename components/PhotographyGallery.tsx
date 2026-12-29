@@ -40,7 +40,7 @@ export default function PhotographyGallery() {
           </p>
         </Reveal>
 
-        {/* the 3D wall — on mouse/trackpad screens with full motion it
+        {/* the 3D wall - on mouse/trackpad screens with full motion it
             replaces the print grid below (see PhotoWallSection) */}
         <PhotoWallSection photos={photos} />
 

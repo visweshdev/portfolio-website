@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   // Dev server only: also allow opening it at 127.0.0.1, not just localhost.
   allowedDevOrigins: ["127.0.0.1"],
   images: {
-    // Next 16 only serves qualities explicitly allowed here — without
+    // Next 16 only serves qualities explicitly allowed here - without
     // this, a `quality={95}` prop is silently clamped back to the
     // default 75, which matters a lot for already-compressed photos.
     qualities: [75, 90, 95],

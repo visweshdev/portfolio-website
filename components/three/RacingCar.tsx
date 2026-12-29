@@ -59,15 +59,15 @@ const HOLD_MS = 350; // a press this long on a phone means "talk", not "tap"
 const LINE_SECONDS = 2.8; // how long each line stays while you keep hovering
 
 /**
- * parked  — the car waits on the line; Viswesh stands beside it.
- * walking — clicked (or the page scrolled): he walks over to the cockpit.
- * hopping — he climbs in.
- * merging — engine on: the car eases from where it waited onto its
+ * parked  - the car waits on the line; Viswesh stands beside it.
+ * walking - clicked (or the page scrolled): he walks over to the cockpit.
+ * hopping - he climbs in.
+ * merging - engine on: the car eases from where it waited onto its
  *           racing position ahead of the camera.
- * racing  — follows the scroll, pulls away when you scroll fast, drifts
+ * racing  - follows the scroll, pulls away when you scroll fast, drifts
  *           through bends, lurches forward when clicked, calls out each
  *           section as it passes the gantry. Five quick clicks: a donut.
- * finishing / finished — at the bottom of the page the car pulls up past
+ * finishing / finished - at the bottom of the page the car pulls up past
  *           the chequered line and he climbs out to wave; scroll back up
  *           and he jumps back in.
  * Double-click him while he waits and he does a spin.
@@ -439,7 +439,7 @@ export default function RacingCar({
     animateSeated(s, t, delta);
     placeBubble(s, t);
 
-    // ---- the racing-line pose (used while merging and racing) ----
+    // the racing-line pose (used while merging and racing)
     const targetExtra = THREE.MathUtils.clamp(s.speed * 0.5, MIN_EXTRA_LEAD, MAX_EXTRA_LEAD);
     s.extra += (targetExtra - s.extra) * (1 - Math.pow(0.96, frameSteps));
     s.rev *= Math.pow(0.12, delta);
@@ -506,7 +506,7 @@ export default function RacingCar({
       if (s.finT >= 1) climbOut(s, m, g);
     }
 
-    // ---- tyres: roll by the distance actually travelled, steer into bends ----
+    // tyres: roll by the distance actually travelled, steer into bends
     if (!s.lastPos) s.lastPos = g.position.clone();
     g.getWorldDirection(v.further); // car's forward (+z)
     v.tmp.subVectors(g.position, s.lastPos);
@@ -726,7 +726,7 @@ export default function RacingCar({
             accelerateRef={accelerateAssembly}
             progressRef={assemblyProgress}
           />
-          {/* rear rain light — locks into the tail and ignites as assembly completes */}
+          {/* rear rain light - locks into the tail and ignites as assembly completes */}
           <group ref={rainLight}>
             <mesh>
               <sphereGeometry args={[0.07, 10, 10]} />

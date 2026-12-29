@@ -1,5 +1,5 @@
 // Small original line-icons used as floating hero/collage objects.
-// Kept intentionally minimal — technical marks, not illustrations.
+// Kept intentionally minimal - technical marks, not illustrations.
 
 export function CameraIcon({ className = "" }: { className?: string }) {
   return (
